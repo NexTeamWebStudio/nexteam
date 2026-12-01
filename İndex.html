@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="utf-8" />
+    <title>NexTeam Web Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div class="au" id="au1"></div>
+    <div class="au" id="au2"></div>
+    <div id="cur"></div>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#c4b0ff" />
+          <stop offset="1" stop-color="#6d4fd8" />
+        </linearGradient>
+        <symbol id="mk" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="url(#wg)" stroke-width="2" />
+          <path
+            d="M9 21c3-9 6-9 8 0s5 9 8 0 4-7 6-2"
+            stroke="url(#wg)"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="toast"></div>
+    <nav>
+      <a class="logo" href="#top">
+        <img class="ic" src="logo-icon.png" alt="" /><span>NexTeam<small>NT · WEB STUDIO</small></span></a
+      ><span class="lk"
+        ><a href="#xidmet" data-k="n1"></a><a href="#haqqimizda" data-k="n2"></a
+        ><a href="#sifaris" data-k="n3"></a><a href="#elaqe" data-k="n4"></a></span
+      ><span id="lg"><b data-l="0">AZ</b><b data-l="1">EN</b><b data-l="2">RU</b></span>
+    </nav>
+
+    <main id="site">
+      <div id="scene">
+        <div id="stage">
+          <div id="ttl">
+            <h1><span data-k="h1"></span></h1>
+            <p data-k="hp"></p>
+          </div>
+          <div id="chips"></div>
+          <div class="lap" id="lap">
+            <div class="lid" id="lid">
+              <div class="scr">
+                <div class="tb"><i></i><i></i><i></i><u>nexteam.az</u></div>
+                <div class="sb">
+                  <div class="cd" id="cd"></div>
+                  <div class="pv">
+                    <img class="ic2" src="logo-icon.png" alt="" />
+                    <div class="hb"></div>
+                    <div class="hb h2"></div>
+                    <div class="pb">✨ NexTeam</div>
+                    <div class="ch">
+                      <s style="--h: 40"></s><s style="--h: 70"></s><s style="--h: 55"></s
+                      ><s style="--h: 95"></s>
+                    </div>
+                    <div class="lv">● LIVE</div>
+                  </div>
+                </div>
+                <div id="glow"></div>
+              </div>
+            </div>
+            <div class="bs"></div>
+          </div>
+          <div id="cap"></div>
+          <div id="hint" data-k="sc"></div>
+        </div>
+      </div>
+
+      <div class="mq"><div id="mqi"></div></div>
+      <section id="xidmet">
+        <h2 class="rv" data-k="svT"></h2>
+        <p style="color: var(--mut); margin: -14px 0 20px" data-k="svH"></p>
+        <div class="grid" id="svc"></div>
+      </section>
+      <section id="haqqimizda">
+        <h2 class="rv" data-k="n2"></h2>
+        <div class="lk2 rv">
+          <img src="logo-icon.png" alt="" />
+          <div><b>NexTeam</b><small>NT · WEB STUDIO</small></div>
+        </div>
+        <p
+          class="rv"
+          style="color: var(--mut); max-width: 700px; line-height: 1.7"
+          data-k="abP"
+        ></p>
+        <div class="stats rv">
+          <div><b class="g">24/7</b><span data-k="a1"></span></div>
+          <div><b class="g" data-n="100" data-s="%">0%</b><span data-k="a2"></span></div>
+          <div><b class="g" data-n="3" data-s="">0</b><span data-k="a3"></span></div>
+        </div>
+      </section>
+      <section id="sifaris">
+        <h2 class="rv" data-k="orT"></h2>
+        <p class="rv" style="color: var(--mut); margin-bottom: 20px" data-k="orP"></p>
+        <div class="grid cat" id="cat"></div>
+        <div id="cta"><button class="btn" id="go" disabled></button></div>
+      </section>
+      <section id="elaqe">
+        <h2 class="rv" data-k="n4"></h2>
+        <div class="grid">
+          <div class="card rv">
+            <div class="i">📧</div>
+            <span data-k="ml"></span>
+            <p><a href="mailto:ntstudio@gmail.com" style="color: inherit">ntstudio@gmail.com</a></p>
+          </div>
+          <div class="card rv">
+            <div class="i">📞</div>
+            <span data-k="ph"></span>
+            <p><a href="tel:+994704135710" style="color: inherit">+994 70 413 57 10</a></p>
+          </div>
+          <div class="card rv">
+            <div class="i">💼</div>
+            LinkedIn
+            <p>NexTeam Web Studio</p>
+          </div>
+        </div>
+      </section>
+      <footer>© 2026 NexTeam Web Studio</footer>
+    </main>
+
+    <section id="sp" style="display: none">
+      <a href="#xidmet" class="btn o" data-k="bk"></a>
+      <div id="spc"></div>
+    </section>
+
+    <section id="admin" style="display: none">
+      <a href="#top" class="btn o">← Sayt</a>
+      <h2 style="margin-top: 24px">Admin panel</h2>
+      <div id="deny" class="err"></div>
+      <div id="adm">
+        <div class="card">
+          <b>İşçi promo kodları (8 rəqəm)</b>
+          <div class="row" style="margin-top: 12px">
+            <input id="pn" placeholder="İşçinin adı" /><input
+              id="pc"
+              placeholder="12345678"
+              maxlength="8"
+              inputmode="numeric"
+            /><button class="btn" id="pa">Əlavə et</button>
+          </div>
+          <div class="err" id="pe"></div>
+          <table id="pl"></table>
+        </div>
+        <div class="card" style="margin-top: 18px">
+          <b>Nümunə iş paylaş</b>
+          <div class="row" style="margin-top: 12px">
+            <select id="ws" style="flex: 1"></select
+            ><input id="wt" placeholder="İşin adı" /><input
+              id="wf"
+              type="file"
+              accept="image/*"
+            /><button class="btn" id="wa">Paylaş</button>
+          </div>
+          <div class="err" id="we"></div>
+          <table id="wl"></table>
+        </div>
+        <div class="card" style="margin-top: 18px">
+          <b>Sifarişlər</b>
+          <table id="ol"></table>
+        </div>
+      </div>
+    </section>
+    <div class="md" id="md"><div class="box" id="bx"></div></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
