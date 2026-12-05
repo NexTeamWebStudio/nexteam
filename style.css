@@ -138,6 +138,11 @@ nav .lk a:hover {
   align-items: center;
   gap: 10px;
 }
+#lg {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
 #lg b {
   cursor: pointer;
   font-size: 0.8rem;
@@ -149,11 +154,6 @@ nav .lk a:hover {
 #lg b.on {
   background: var(--gr);
   color: #150a2e;
-}
-@media (max-width: 720px) {
-  nav .lk {
-    display: none;
-  }
 }
 
 /* ===== Account nav icon & dropdown ===== */
@@ -622,6 +622,8 @@ th {
   text-align: center;
   color: #fff;
   padding: 0 6vw;
+  z-index: 4;
+  pointer-events: none;
 }
 #ttl h1 {
   font-size: clamp(2rem, 6vw, 4.2rem);
@@ -646,6 +648,7 @@ th {
   margin: calc(var(--w) * -0.31) 0 0 calc(var(--w) * -0.5);
   perspective: 1400px;
   will-change: transform;
+  z-index: 1;
 }
 .lid {
   position: absolute;
@@ -783,16 +786,18 @@ th {
   position: absolute;
   left: 50%;
   top: 50%;
-  font-size: 2.2rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.9rem);
   will-change: transform;
+  z-index: 2;
+  pointer-events: none;
 }
 .chip span {
   display: block;
   animation: bob 3s ease-in-out infinite;
   background: #1a1530;
   border: 1px solid #a78bfa66;
-  border-radius: 18px;
-  padding: 10px 14px;
+  border-radius: 14px;
+  padding: 8px 11px;
   box-shadow: 0 10px 30px #000a;
 }
 @keyframes bob {
@@ -808,6 +813,7 @@ th {
   display: flex;
   justify-content: center;
   padding: 0 5vw;
+  z-index: 4;
 }
 .cp {
   display: flex;
@@ -862,6 +868,7 @@ th {
   color: #d9ccff;
   font-size: 0.9rem;
   animation: bob 2s infinite;
+  z-index: 4;
 }
 
 /* ===== Service page ===== */
@@ -1258,17 +1265,14 @@ th {
   background: #a78bfa22;
   color: #fff;
 }
+
+/* ===== Mobile Responsive ===== */
 @media (max-width: 720px) {
   nav .lk {
     display: none;
   }
   .nav-right {
     gap: 6px;
-  }
-  #lg {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
   }
   #lg b {
     font-size: 0.72rem;
@@ -1278,30 +1282,22 @@ th {
   .acc-trigger {
     padding: 6px 10px;
     font-size: 0.78rem;
+    gap: 5px;
   }
-}
-#ttl {
-  z-index: 4;
-}
-.chip {
-  z-index: 2;
-  font-size: 2.2rem;
-}
-@media (max-width: 720px) {
   #ttl {
     top: 11vh;
   }
   #ttl h1 {
-    font-size: clamp(1.6rem, 7vw, 2.4rem);
+    font-size: clamp(1.55rem, 6.8vw, 2.3rem);
   }
   .chip {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
   }
   .chip span {
     padding: 6px 8px;
-    border-radius: 12px;
+    border-radius: 10px;
   }
   .lap {
-    top: 62%;
+    top: 63%;
   }
 }
