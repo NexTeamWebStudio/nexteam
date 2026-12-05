@@ -2,6 +2,7 @@ const $ = (s) => document.querySelector(s),
   cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
   ez = (x) => x * x * (3 - 2 * x),
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+
 // ===== Translations: [az, en, ru] =====
 const T = {
   n1: ["Xidmətlər", "Services", "Услуги"],
@@ -61,7 +62,7 @@ const T = {
   ],
   yw: ["İstəkləriniz", "Your request", "Ваш запрос"],
   nm: ["Adınız", "Your name", "Ваше имя"],
-  pn: ["Əlaqə nömrəniz (+994...)", "Your phone (+994...)", "Ваш номер (+994...)"],
+  pn: ["Əlaqə nömrəniz", "Your phone", "Ваш номер"],
   wi: [
     "Necə bir şey istəyirsiniz? Ətraflı yazın...",
     "What do you need? Describe in detail...",
@@ -76,9 +77,9 @@ const T = {
   ],
   pt: ["Promo kod", "Promo code", "Промокод"],
   pp: [
-    "Əməkdaşımızın verdiyi 8 rəqəmli kodu yazın.",
-    "Enter the 8-digit code from our team member.",
-    "Введите 8-значный код сотрудника.",
+    "Əməkdaşımızın verdiyi kodu yazın (məcburi deyil).",
+    "Enter the code from our team member (optional).",
+    "Введите код сотрудника (необязательно).",
   ],
   e2: ["Promo kod yanlışdır.", "Invalid promo code.", "Неверный промокод."],
   ok: ["✅ Sifariş qəbul olundu!", "✅ Order received!", "✅ Заказ принят!"],
@@ -94,6 +95,7 @@ const T = {
     "Не удалось отправить, попробуйте позже.",
   ],
 };
+
 // ===== Services: [icon, name, short text, long text] =====
 const S = [
   [
@@ -173,9 +175,165 @@ const S = [
     ],
   ],
 ];
+
+// ===== All World Countries (Name AZ, Name EN, Dial Code, Max Digits) =====
+const COUNTRIES = [
+  { az: "Azərbaycan", en: "Azerbaijan", dial: "+994", max: 9 },
+  { az: "Türkiyə", en: "Turkey", dial: "+90", max: 10 },
+  { az: "ABŞ / Amerika", en: "United States / USA", dial: "+1", max: 10 },
+  { az: "Kanada", en: "Canada", dial: "+1", max: 10 },
+  { az: "Rusiya", en: "Russia", dial: "+7", max: 10 },
+  { az: "Qazaxıstan", en: "Kazakhstan", dial: "+7", max: 10 },
+  { az: "Böyük Britaniya", en: "United Kingdom / UK", dial: "+44", max: 10 },
+  { az: "Almaniya", en: "Germany", dial: "+49", max: 11 },
+  { az: "Fransa", en: "France", dial: "+33", max: 9 },
+  { az: "İtaliya", en: "Italy", dial: "+39", max: 10 },
+  { az: "İspaniya", en: "Spain", dial: "+34", max: 9 },
+  { az: "Ukrayna", en: "Ukraine", dial: "+380", max: 9 },
+  { az: "Gürcüstan", en: "Georgia", dial: "+995", max: 9 },
+  { az: "BƏƏ / Dubay", en: "United Arab Emirates / UAE", dial: "+971", max: 9 },
+  { az: "Səudiyyə Ərəbistanı", en: "Saudi Arabia", dial: "+966", max: 9 },
+  { az: "Qətər", en: "Qatar", dial: "+974", max: 8 },
+  { az: "Küveyt", en: "Kuwait", dial: "+965", max: 8 },
+  { az: "İsrail", en: "Israel", dial: "+972", max: 9 },
+  { az: "İran", en: "Iran", dial: "+98", max: 10 },
+  { az: "Özbəkistan", en: "Uzbekistan", dial: "+998", max: 9 },
+  { az: "Türkmənistan", en: "Turkmenistan", dial: "+993", max: 8 },
+  { az: "Qırğızıstan", en: "Kyrgyzstan", dial: "+996", max: 9 },
+  { az: "Tacikistan", en: "Tajikistan", dial: "+992", max: 9 },
+  { az: "Belarus", en: "Belarus", dial: "+375", max: 9 },
+  { az: "Polşa", en: "Poland", dial: "+48", max: 9 },
+  { az: "Niderland", en: "Netherlands", dial: "+31", max: 9 },
+  { az: "Belçika", en: "Belgium", dial: "+32", max: 9 },
+  { az: "İsveçrə", en: "Switzerland", dial: "+41", max: 9 },
+  { az: "Avstriya", en: "Austria", dial: "+43", max: 10 },
+  { az: "İsveç", en: "Sweden", dial: "+46", max: 9 },
+  { az: "Norveç", en: "Norway", dial: "+47", max: 8 },
+  { az: "Danimarka", en: "Denmark", dial: "+45", max: 8 },
+  { az: "Finlandiya", en: "Finland", dial: "+358", max: 9 },
+  { az: "Portuqaliya", en: "Portugal", dial: "+351", max: 9 },
+  { az: "Yunanıstan", en: "Greece", dial: "+30", max: 10 },
+  { az: "Çexiya", en: "Czech Republic", dial: "+420", max: 9 },
+  { az: "Macarıstan", en: "Hungary", dial: "+36", max: 9 },
+  { az: "Rumıniya", en: "Romania", dial: "+40", max: 9 },
+  { az: "Bolqarıstan", en: "Bulgaria", dial: "+359", max: 9 },
+  { az: "Xorvatiya", en: "Croatia", dial: "+385", max: 9 },
+  { az: "Serbiya", en: "Serbia", dial: "+381", max: 9 },
+  { az: "Slovakiya", en: "Slovakia", dial: "+421", max: 9 },
+  { az: "Sloveniya", en: "Slovenia", dial: "+386", max: 8 },
+  { az: "İrlandiya", en: "Ireland", dial: "+353", max: 9 },
+  { az: "Litva", en: "Lithuania", dial: "+370", max: 8 },
+  { az: "Latviya", en: "Latvia", dial: "+371", max: 8 },
+  { az: "Estoniya", en: "Estonia", dial: "+372", max: 8 },
+  { az: "Moldova", en: "Moldova", dial: "+373", max: 8 },
+  { az: "Albaniya", en: "Albania", dial: "+355", max: 9 },
+  { az: "Şimali Makedoniya", en: "North Macedonia", dial: "+389", max: 8 },
+  { az: "Bosniya və Herseqovina", en: "Bosnia and Herzegovina", dial: "+387", max: 8 },
+  { az: "Monteneqro", en: "Montenegro", dial: "+382", max: 8 },
+  { az: "İslandiya", en: "Iceland", dial: "+354", max: 7 },
+  { az: "Lüksemburq", en: "Luxembourg", dial: "+352", max: 9 },
+  { az: "Malta", en: "Malta", dial: "+356", max: 8 },
+  { az: "Kipr", en: "Cyprus", dial: "+357", max: 8 },
+  { az: "Çin", en: "China", dial: "+86", max: 11 },
+  { az: "Yaponiya", en: "Japan", dial: "+81", max: 10 },
+  { az: "Cənubi Koreya", en: "South Korea", dial: "+82", max: 10 },
+  { az: "Hindistan", en: "India", dial: "+91", max: 10 },
+  { az: "Pakistan", en: "Pakistan", dial: "+92", max: 10 },
+  { az: "Banqladeş", en: "Bangladesh", dial: "+880", max: 10 },
+  { az: "İndoneziya", en: "Indonesia", dial: "+62", max: 10 },
+  { az: "Malayziya", en: "Malaysia", dial: "+60", max: 9 },
+  { az: "Sinqapur", en: "Singapore", dial: "+65", max: 8 },
+  { az: "Tayland", en: "Thailand", dial: "+66", max: 9 },
+  { az: "Vyetnam", en: "Vietnam", dial: "+84", max: 9 },
+  { az: "Filippin", en: "Philippines", dial: "+63", max: 10 },
+  { az: "Avstraliya", en: "Australia", dial: "+61", max: 9 },
+  { az: "Yeni Zelandiya", en: "New Zealand", dial: "+64", max: 9 },
+  { az: "Misir", en: "Egypt", dial: "+20", max: 10 },
+  { az: "Mərakeş", en: "Morocco", dial: "+212", max: 9 },
+  { az: "Əlcəzair", en: "Algeria", dial: "+213", max: 9 },
+  { az: "Tunis", en: "Tunisia", dial: "+216", max: 8 },
+  { az: "Liviya", en: "Libya", dial: "+218", max: 9 },
+  { az: "İordaniya", en: "Jordan", dial: "+962", max: 9 },
+  { az: "Livan", en: "Lebanon", dial: "+961", max: 8 },
+  { az: "İraq", en: "Iraq", dial: "+964", max: 10 },
+  { az: "Bəhreyn", en: "Bahrain", dial: "+973", max: 8 },
+  { az: "Oman", en: "Oman", dial: "+968", max: 8 },
+  { az: "Cənubi Afrika", en: "South Africa", dial: "+27", max: 9 },
+  { az: "Nigeriya", en: "Nigeria", dial: "+234", max: 10 },
+  { az: "Keniya", en: "Kenya", dial: "+254", max: 9 },
+  { az: "Qana", en: "Ghana", dial: "+233", max: 9 },
+  { az: "Efiopiya", en: "Ethiopia", dial: "+251", max: 9 },
+  { az: "Tanzaniya", en: "Tanzania", dial: "+255", max: 9 },
+  { az: "Braziliya", en: "Brazil", dial: "+55", max: 11 },
+  { az: "Argentina", en: "Argentina", dial: "+54", max: 10 },
+  { az: "Meksika", en: "Mexico", dial: "+52", max: 10 },
+  { az: "Kolumbiya", en: "Colombia", dial: "+57", max: 10 },
+  { az: "Çili", en: "Chile", dial: "+56", max: 9 },
+  { az: "Peru", en: "Peru", dial: "+51", max: 9 },
+  { az: "Venesuela", en: "Venezuela", dial: "+58", max: 10 },
+  { az: "Ekvador", en: "Ecuador", dial: "+593", max: 9 },
+  { az: "Uruqvay", en: "Uruguay", dial: "+598", max: 8 },
+  { az: "Paraqvay", en: "Paraguay", dial: "+595", max: 9 },
+  { az: "Boliviya", en: "Bolivia", dial: "+591", max: 8 },
+  { az: "Kosta Rika", en: "Costa Rica", dial: "+506", max: 8 },
+  { az: "Panama", en: "Panama", dial: "+507", max: 8 },
+  { az: "Dominikan Respublikası", en: "Dominican Republic", dial: "+1", max: 10 },
+  { az: "Yamayka", en: "Jamaica", dial: "+1", max: 7 },
+  { az: "Kuba", en: "Cuba", dial: "+53", max: 8 },
+  { az: "Şri-Lanka", en: "Sri Lanka", dial: "+94", max: 9 },
+  { az: "Nepal", en: "Nepal", dial: "+977", max: 10 },
+  { az: "Əfqanıstan", en: "Afghanistan", dial: "+93", max: 9 },
+  { az: "Monqolustan", en: "Mongolia", dial: "+976", max: 8 },
+  { az: "Kamboca", en: "Cambodia", dial: "+855", max: 9 },
+  { az: "Laos", en: "Laos", dial: "+856", max: 9 },
+  { az: "Myanma", en: "Myanmar", dial: "+95", max: 9 },
+  { az: "Bruney", en: "Brunei", dial: "+673", max: 7 },
+  { az: "Makao", en: "Macau", dial: "+853", max: 8 },
+  { az: "Honkonq", en: "Hong Kong", dial: "+852", max: 8 },
+  { az: "Tayvan", en: "Taiwan", dial: "+886", max: 9 },
+];
+
+function formatPhoneDigits(digits) {
+  if (!digits) return "";
+  if (digits.length <= 2) return `(${digits}`;
+  if (digits.length <= 5) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+  if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2, 5)}-${digits.slice(5)}`;
+  return `(${digits.slice(0, 2)}) ${digits.slice(2, 5)}-${digits.slice(5, 7)}-${digits.slice(7)}`;
+}
+
+// ===== Language & extra UI languages =====
+const EXTRA_LANGS = {
+  az: "Azərbaycan dili",
+  en: "English",
+  ru: "Русский",
+  tr: "Türkçe",
+  de: "Deutsch",
+  fr: "Français",
+};
+
+function getSiteLangCode() {
+  return localStorage.getItem("nt_lang_code") || ["az", "en", "ru"][L] || "az";
+}
+
 let L = +(localStorage.getItem("nt_l") || 0) || 0;
 const t = (k) => T[k][L];
-// data layer
+
+// ===== Google Sheets Webhook =====
+const SHEET_WEBHOOK_URL = "";
+
+async function sendOrderToSheet(orderData) {
+  if (!SHEET_WEBHOOK_URL) return;
+  try {
+    await fetch(SHEET_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(orderData),
+    });
+  } catch (e) {}
+}
+
+// ===== Data layer =====
 let DB = null;
 const C = ["promos", "orders", "works"],
   cache = {},
@@ -215,9 +373,11 @@ const put = async (c, id, d) => {
     LS.s(c, cache[c]);
     emit(c);
   };
-// language
+
+// ===== Language =====
 function applyLang() {
-  document.documentElement.lang = ["az", "en", "ru"][L];
+  const code = getSiteLangCode();
+  document.documentElement.lang = code;
   document.querySelectorAll("[data-k]").forEach((e) => (e.textContent = t(e.dataset.k)));
   document.querySelectorAll("#lg b").forEach((b) => b.classList.toggle("on", +b.dataset.l === L));
   $("#svc").innerHTML = S.map(
@@ -236,20 +396,30 @@ function applyLang() {
   watch();
   if (curS >= 0) renderSP(curS);
 }
+
 let sel = new Set(),
   sv = {},
   curS = -1;
+
+function setLanguageByIndex(idx, codeOverride) {
+  L = idx;
+  const code = codeOverride || ["az", "en", "ru"][idx] || "az";
+  try {
+    localStorage.setItem("nt_l", String(L));
+    localStorage.setItem("nt_lang_code", code);
+  } catch (x) {}
+  applyLang();
+  frame();
+}
+
 $("#lg").onclick = (e) => {
   if (e.target.dataset.l != null) {
-    L = +e.target.dataset.l;
-    try {
-      localStorage.setItem("nt_l", L);
-    } catch (x) {}
-    applyLang();
-    frame();
+    const idx = +e.target.dataset.l;
+    setLanguageByIndex(idx, ["az", "en", "ru"][idx]);
   }
 };
-// reveal + progress
+
+// ===== Reveal + progress =====
 const io = new IntersectionObserver(
     (e) =>
       e.forEach((x) => {
@@ -265,6 +435,7 @@ const io = new IntersectionObserver(
   ),
   watch = () =>
     document.querySelectorAll(".rv:not(.in),[data-n]:not(.dn)").forEach((e) => io.observe(e));
+
 function cnt(el) {
   el.classList.add("dn");
   const n = +el.dataset.n,
@@ -276,7 +447,8 @@ function cnt(el) {
     k < 1 && requestAnimationFrame(f);
   })(t0);
 }
-// scroll scene
+
+// ===== Scroll scene =====
 const CH = [
   ["🌐", -34, -22],
   ["🎨", 32, -26],
@@ -292,6 +464,7 @@ $("#cd").innerHTML = [70, 45, 85, 60, 38, 75, 52]
       `<div class="ln" style="--w:${w};background:${["#8b5cf6", "#5b2fd0", "#b79cff"][i % 3]}"></div>`,
   )
   .join("");
+
 let ci = -1,
   cs = false;
 function frame() {
@@ -332,6 +505,7 @@ function frame() {
     c.style.opacity = p < 0.05 ? 1 : 1 - cl((p - 0.4) / 0.25);
   });
 }
+
 addEventListener(
   "scroll",
   () => {
@@ -344,6 +518,7 @@ addEventListener(
   { passive: true },
 );
 addEventListener("resize", frame);
+
 let tmr;
 const V = [
   () => `<div class="w0"><b></b><u></u><i></i><i></i><i></i></div>`,
@@ -357,6 +532,7 @@ const V = [
   () =>
     `<div class="sq"><code>SELECT * FROM orders;</code><div>#1042 · Web design · ✓</div><div>#1043 · Logo · ✓</div><div>#1044 · Django app · ✓</div><div>#1045 · Translation · ✓</div></div>`,
 ];
+
 function startTp() {
   const x =
       "from django.db import models\n\nclass Order(models.Model):\n    name = models.CharField(100)\n    phone = models.CharField(20)\n    wish = models.TextField()\n\n# NexTeam ✔ deployed",
@@ -367,7 +543,8 @@ function startTp() {
     el.textContent = x.slice(0, n);
   }, 45);
 }
-// service page
+
+// ===== Service page =====
 function renderSP(i) {
   clearInterval(tmr);
   curS = i;
@@ -387,6 +564,7 @@ ${ws.length ? `<h3 style="margin:34px 0 14px">${t("wk")}</h3><div class="grid">$
   };
   if (i === 2) startTp();
 }
+
 sub("works", () => {
   if (curS >= 0) renderSP(curS);
   $("#wl").innerHTML =
@@ -398,7 +576,316 @@ sub("works", () => {
       )
       .join("") || "<tr><td>Hələ iş yoxdur</td></tr>";
 });
-// order flow
+
+// ===== Users Store & Active Session =====
+const USERS_KEY = "nt_users_db";
+const SESSION_KEY = "nt_session_user";
+
+function getUsersMap() {
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+function saveUsersMap(map) {
+  try {
+    localStorage.setItem(USERS_KEY, JSON.stringify(map));
+  } catch (e) {}
+}
+function getSessionUsername() {
+  try {
+    return localStorage.getItem(SESSION_KEY) || "";
+  } catch (e) {
+    return "";
+  }
+}
+function setSessionUsername(username) {
+  try {
+    if (username) localStorage.setItem(SESSION_KEY, username);
+    else localStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+}
+function getCurrentUser() {
+  const uname = getSessionUsername().toLowerCase();
+  if (!uname) return null;
+  const users = getUsersMap();
+  return users[uname] || null;
+}
+
+function updateAccountNavUI() {
+  const user = getCurrentUser();
+  const lbl = $("#accNavLabel");
+  if (!lbl) return;
+  lbl.textContent = user ? `@${user.username}` : "Giriş";
+  if (!user) $("#accDropdown")?.classList.remove("open");
+}
+
+// ===== Live Country Search + Phone Mask Helper =====
+function renderCountryPickerHTML(prefix, defaultCountryIdx = 0) {
+  const c = COUNTRIES[defaultCountryIdx] || COUNTRIES[0];
+  return `
+    <div class="country-picker" data-cp-prefix="${prefix}">
+      <input id="${prefix}-csearch" placeholder="Ölkə adı və ya kod yaz (məs: A, Tür, +994, USA)..." autocomplete="off" />
+      <div class="country-results" id="${prefix}-clist"></div>
+      <div class="row" style="margin-top:6px">
+        <select id="${prefix}-dial" style="max-width:210px"></select>
+        <input id="${prefix}-phone" placeholder="Nömrə" inputmode="numeric" />
+      </div>
+    </div>
+  `;
+}
+
+function initCountryPicker(prefix, initialCountryIndex = 0, initialDigits = "") {
+  const searchEl = $(`#${prefix}-csearch`);
+  const listEl = $(`#${prefix}-clist`);
+  const selectEl = $(`#${prefix}-dial`);
+  const phoneEl = $(`#${prefix}-phone`);
+  if (!searchEl || !listEl || !selectEl || !phoneEl) return;
+
+  selectEl.innerHTML = COUNTRIES.map(
+    (c, idx) => `<option value="${idx}">${c.dial} (${c.az})</option>`,
+  ).join("");
+
+  let currentIdx = COUNTRIES[initialCountryIndex] ? initialCountryIndex : 0;
+  selectEl.value = String(currentIdx);
+
+  const applyPhoneMask = () => {
+    const c = COUNTRIES[currentIdx] || COUNTRIES[0];
+    const digits = phoneEl.value.replace(/\D/g, "").slice(0, c.max);
+    phoneEl.value = formatPhoneDigits(digits);
+  };
+
+  const renderFilteredCountries = (query) => {
+    const q = query.trim().toLowerCase();
+    const matches = COUNTRIES
+      .map((c, idx) => ({ c, idx }))
+      .filter(({ c }) => {
+        if (!q) return true;
+        return (
+          c.az.toLowerCase().includes(q) ||
+          c.en.toLowerCase().includes(q) ||
+          c.dial.toLowerCase().includes(q)
+        );
+      })
+      .slice(0, 25);
+
+    if (!matches.length) {
+      listEl.innerHTML = `<div class="country-item" style="color:var(--mut)">Uyğun ölkə tapılmadı</div>`;
+    } else {
+      listEl.innerHTML = matches
+        .map(
+          ({ c, idx }) =>
+            `<div class="country-item" data-cidx="${idx}"><div>${esc(c.az)} <small style="color:var(--mut)">(${esc(c.en)})</small></div><span>${esc(c.dial)}</span></div>`,
+        )
+        .join("");
+    }
+    listEl.classList.add("open");
+  };
+
+  searchEl.onfocus = () => renderFilteredCountries(searchEl.value);
+  searchEl.oninput = () => renderFilteredCountries(searchEl.value);
+
+  listEl.onclick = (e) => {
+    const item = e.target.closest(".country-item[data-cidx]");
+    if (!item) return;
+    currentIdx = +item.dataset.cidx;
+    selectEl.value = String(currentIdx);
+    const chosen = COUNTRIES[currentIdx];
+    searchEl.value = `${chosen.az} (${chosen.dial})`;
+    listEl.classList.remove("open");
+    applyPhoneMask();
+    phoneEl.focus();
+  };
+
+  selectEl.onchange = () => {
+    currentIdx = +selectEl.value;
+    const chosen = COUNTRIES[currentIdx];
+    searchEl.value = `${chosen.az} (${chosen.dial})`;
+    applyPhoneMask();
+  };
+
+  phoneEl.oninput = applyPhoneMask;
+
+  if (initialDigits) {
+    phoneEl.value = initialDigits;
+  }
+  applyPhoneMask();
+}
+
+function readPhoneField(prefix) {
+  const selectEl = $(`#${prefix}-dial`);
+  const phoneEl = $(`#${prefix}-phone`);
+  const idx = +(selectEl?.value || 0);
+  const c = COUNTRIES[idx] || COUNTRIES[0];
+  const digits = (phoneEl?.value || "").replace(/\D/g, "");
+  return {
+    countryIndex: idx,
+    dial: c.dial,
+    digits,
+    formattedNumber: phoneEl?.value || "",
+    fullPhone: `${c.dial} ${phoneEl?.value || ""}`.trim(),
+    isValid: digits.length >= 7 && digits.length <= c.max,
+    maxDigits: c.max,
+  };
+}
+
+// ===== Modal Helpers =====
+const open = (h) => {
+    $("#bx").innerHTML = h;
+    $("#md").classList.add("on");
+  },
+  close = () => $("#md").classList.remove("on");
+
+function openAuthModal(defaultTab = "login", noticeText = "") {
+  open(`
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab ${defaultTab === "login" ? "on" : ""}" id="tab-login">Giriş</button>
+      <button type="button" class="auth-tab ${defaultTab === "register" ? "on" : ""}" id="tab-reg">Qeydiyyat</button>
+    </div>
+    ${noticeText ? `<p class="err" style="margin-bottom:8px">${esc(noticeText)}</p>` : ""}
+    <div id="auth-panel-body"></div>
+    <button type="button" class="btn o" id="xx" style="margin-top:10px;padding:8px 18px">Bağla</button>
+  `);
+  renderAuthTab(defaultTab);
+}
+
+function renderAuthTab(tab) {
+  const wrap = $("#auth-panel-body");
+  if (!wrap) return;
+  $("#tab-login")?.classList.toggle("on", tab === "login");
+  $("#tab-reg")?.classList.toggle("on", tab === "register");
+
+  if (tab === "login") {
+    wrap.innerHTML = `
+      <input id="login-id" placeholder="Username və ya E-poçt" />
+      <input id="login-pass" type="password" placeholder="Şifrə" />
+      <button type="button" class="link-btn" id="open-forgot">Şifrəni unudum / Bərpa et</button>
+      <div class="err" id="auth-err"></div>
+      <button type="button" class="btn" id="do-login" style="width:100%;margin-top:6px">Daxil ol</button>
+    `;
+  } else {
+    wrap.innerHTML = `
+      <input id="reg-name" placeholder="Ad və soyad" />
+      <input id="reg-user" placeholder="Username (məs: murad_nt)" />
+      <input id="reg-email" type="email" placeholder="E-poçt ünvanı" />
+      ${renderCountryPickerHTML("reg", 0)}
+      <input id="reg-pass" type="password" placeholder="Şifrə (ən az 4 simvol)" />
+      <div class="err" id="auth-err"></div>
+      <button type="button" class="btn" id="do-reg" style="width:100%;margin-top:6px">Hesab yarat</button>
+    `;
+    initCountryPicker("reg", 0, "");
+  }
+}
+
+function openForgotPasswordModal() {
+  open(`
+    <h3>Şifrə bərpası</h3>
+    <p style="color:var(--mut);font-size:0.9rem;margin:6px 0 10px">Username və ya E-poçt daxil edib yeni şifrə təyin edin.</p>
+    <input id="fp-id" placeholder="Username və ya E-poçt" />
+    <input id="fp-newpass" type="password" placeholder="Yeni şifrə (ən az 4 simvol)" />
+    <div class="err" id="fp-err"></div>
+    <div class="ok-msg" id="fp-ok"></div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn" id="do-reset-pass">Şifrəni yenilə</button>
+      <button type="button" class="btn o" id="back-to-login">Girişə qayıt</button>
+    </div>
+  `);
+}
+
+function openAccountSectionModal(sectionName) {
+  const user = getCurrentUser();
+  if (!user) {
+    openAuthModal("login");
+    return;
+  }
+
+  if (sectionName === "profile") {
+    open(`
+      <h3>Şəxsi məlumatlarım</h3>
+      <p style="color:var(--mut);font-size:0.88rem;margin:4px 0 12px">@${esc(user.username)}</p>
+      <input id="prof-name" placeholder="Ad və soyad" value="${esc(user.name)}" />
+      <input id="prof-email" type="email" placeholder="E-poçt" value="${esc(user.email)}" />
+      ${renderCountryPickerHTML("prof", user.countryIndex || 0)}
+      <div class="err" id="prof-err"></div>
+      <div class="ok-msg" id="prof-ok"></div>
+      <div class="row" style="margin-top:10px">
+        <button type="button" class="btn" id="save-prof">Yadda saxla</button>
+        <button type="button" class="btn o" id="xx">Bağla</button>
+      </div>
+    `);
+    initCountryPicker("prof", user.countryIndex || 0, user.phoneDigits || "");
+    return;
+  }
+
+  if (sectionName === "settings") {
+    const curLangCode = getSiteLangCode();
+    open(`
+      <h3>Ayarlar</h3>
+      <label style="display:block;font-size:0.88rem;color:var(--mut);margin-top:10px">Sayt dili</label>
+      <select id="set-lang">
+        ${Object.entries(EXTRA_LANGS)
+          .map(
+            ([code, label]) =>
+              `<option value="${code}" ${curLangCode === code ? "selected" : ""}>${esc(label)}</option>`,
+          )
+          .join("")}
+      </select>
+      <div style="margin-top:12px">
+        <button type="button" class="link-btn" id="open-forgot">Şifrəni unutmusunuz? Şifrə bərpası</button>
+      </div>
+      <div class="ok-msg" id="set-ok" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:14px">
+        <button type="button" class="btn" id="save-set">Tətbiq et</button>
+        <button type="button" class="btn o" id="acc-logout-btn" style="color:#ff7aa8;border-color:#ff7aa8">Çıxış et</button>
+      </div>
+      <button type="button" class="btn o" id="xx" style="margin-top:10px;padding:8px 18px">Bağla</button>
+    `);
+    return;
+  }
+
+  // "track" or "orders"
+  const title = sectionName === "track" ? "Sifarişimi izlə" : "Sifarişlərim";
+  const mine = Object.entries(cache.orders || {})
+    .filter(
+      ([, o]) =>
+        (o.userEmail && o.userEmail.toLowerCase() === user.email.toLowerCase()) ||
+        (o.username && o.username.toLowerCase() === user.username.toLowerCase()),
+    )
+    .sort((a, b) => b[1].ts - a[1].ts);
+
+  open(`
+    <h3>${title}</h3>
+    <p style="color:var(--mut);font-size:0.88rem;margin:6px 0 14px">Hesab: <b>@${esc(user.username)}</b></p>
+    <div id="modal-orders-box">
+      ${
+        mine.length
+          ? mine
+              .map(([id, o]) => {
+                const st = o.status || "Hazırlanır";
+                return `
+                  <div class="card" style="margin-bottom:12px;padding:16px">
+                    <b>${esc(o.items || "Xidmət")}</b>
+                    <p>Qiymət: <b>${esc(o.price || "Razılaşma yolu ilə")}</b> · Status: <b>${esc(st)}</b></p>
+                    <p style="font-size:0.85rem;color:var(--mut)">${esc(o.wish || "")}</p>
+                    <p style="font-size:0.8rem;color:var(--mut)">Tarix: ${new Date(o.ts).toLocaleString("az")}</p>
+                    ${
+                      st === "Hazırlanır"
+                        ? `<button type="button" class="btn o cancel-my-order" data-oid="${esc(id)}" style="margin-top:10px;padding:7px 14px;font-size:0.85rem">Sifarişi ləğv et</button>`
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")
+          : `<p style="color:var(--mut)">Hazırda sifarişiniz yoxdur.</p>`
+      }
+    </div>
+    <button type="button" class="btn o" id="xx" style="margin-top:10px;padding:8px 18px">Bağla</button>
+  `);
+}
+
+// ===== Service selections & Order Flow =====
 $("#cat").onclick = (e) => {
   const c = e.target.closest(".card");
   if (!c) return;
@@ -407,44 +894,269 @@ $("#cat").onclick = (e) => {
   c.classList.toggle("on");
   $("#go").textContent = `${t("go")} (${sel.size})`;
   $("#go").disabled = !sel.size;
+  if ($("#order-auth-err")) $("#order-auth-err").textContent = "";
 };
-const open = (h) => {
-    $("#bx").innerHTML = h;
-    $("#md").classList.add("on");
-  },
-  close = () => $("#md").classList.remove("on");
-$("#go").onclick = () =>
-  open(
-    `<h3>${t("yw")}</h3><p style="color:var(--mut);margin:6px 0">${[...sel].map((i) => S[i][1][L]).join(", ")}</p><input id="nm" placeholder="${t("nm")}"><input id="ph" placeholder="${t("pn")}" inputmode="tel"><textarea id="wi" rows="4" placeholder="${t("wi")}"></textarea><div class="err" id="e1"></div><button class="btn" id="n1">${t("cf")}</button> <button class="btn o" id="xc">${t("cn")}</button>`,
-  );
-document.addEventListener("click", (e) => {
-  const d = e.target.id;
-  if (d === "xc" || d === "xx") close();
-  if (d === "n1") {
-    sv = { n: $("#nm").value.trim(), p: $("#ph").value.trim(), w: $("#wi").value.trim() };
-    if (!sv.n || sv.p.replace(/\D/g, "").length < 7 || !sv.w)
-      return ($("#e1").textContent = t("e1"));
-    open(
-      `<h3>${t("pt")}</h3><p style="color:var(--mut);margin:6px 0">${t("pp")}</p><input id="pk" maxlength="8" inputmode="numeric" placeholder="12345678"><div class="err" id="e2"></div><button class="btn" id="n2">${t("cf")}</button>`,
-    );
-    $("#pk").onkeydown = (k) => k.key === "Enter" && $("#n2").click();
+
+$("#go").onclick = () => {
+  const user = getCurrentUser();
+  if (!user) {
+    const errEl = $("#order-auth-err");
+    if (errEl) errEl.textContent = "Sifariş vermək üçün hesaba giriş etməlisiniz.";
+    openAuthModal("login", "Sifariş vermək üçün hesaba giriş etməlisiniz.");
+    return;
   }
+
+  open(`
+    <h3>${t("yw")}</h3>
+    <p style="color:var(--mut);margin:6px 0">${[...sel].map((i) => S[i][1][L]).join(", ")}</p>
+    <input id="nm" placeholder="${t("nm")}" value="${esc(user.name)}" />
+    ${renderCountryPickerHTML("ord", user.countryIndex || 0)}
+    <textarea id="wi" rows="4" placeholder="${t("wi")}"></textarea>
+    <div class="err" id="e1"></div>
+    <button type="button" class="btn" id="n1">${t("cf")}</button>
+    <button type="button" class="btn o" id="xc">${t("cn")}</button>
+  `);
+  initCountryPicker("ord", user.countryIndex || 0, user.phoneDigits || "");
+};
+
+document.addEventListener("click", async (e) => {
+  const d = e.target.id;
+  const accAct = e.target.dataset?.accAct;
+
+  if (accAct) {
+    $("#accDropdown")?.classList.remove("open");
+    if (accAct === "logout") {
+      setSessionUsername("");
+      updateAccountNavUI();
+      close();
+      return;
+    }
+    openAccountSectionModal(accAct);
+    return;
+  }
+
+  if (d === "xc" || d === "xx") {
+    close();
+    return;
+  }
+
+  if (d === "tab-login") {
+    renderAuthTab("login");
+    return;
+  }
+  if (d === "tab-reg") {
+    renderAuthTab("register");
+    return;
+  }
+  if (d === "open-forgot" || d === "back-to-login") {
+    if (d === "back-to-login") openAuthModal("login");
+    else openForgotPasswordModal();
+    return;
+  }
+
+  if (d === "do-login") {
+    const idVal = ($("#login-id")?.value || "").trim().toLowerCase();
+    const passVal = $("#login-pass")?.value || "";
+    const errEl = $("#auth-err");
+    const users = getUsersMap();
+    const found = Object.values(users).find(
+      (u) => u.username.toLowerCase() === idVal || u.email.toLowerCase() === idVal,
+    );
+    if (!found || found.password !== passVal) {
+      if (errEl) errEl.textContent = "Username/e-poçt və ya şifrə yanlışdır.";
+      return;
+    }
+    setSessionUsername(found.username);
+    updateAccountNavUI();
+    if ($("#order-auth-err")) $("#order-auth-err").textContent = "";
+    close();
+    return;
+  }
+
+  if (d === "do-reg") {
+    const name = ($("#reg-name")?.value || "").trim();
+    const username = ($("#reg-user")?.value || "").trim().replace(/^@+/, "");
+    const email = ($("#reg-email")?.value || "").trim();
+    const password = $("#reg-pass")?.value || "";
+    const ph = readPhoneField("reg");
+    const errEl = $("#auth-err");
+
+    if (!name || !/^[a-zA-Z0-9_.-]{3,24}$/.test(username) || !email.includes("@") || password.length < 4) {
+      if (errEl) {
+        errEl.textContent = "Ad, düzgün username (3-24 simvol), e-poçt və ən az 4 simvollu şifrə yazın.";
+      }
+      return;
+    }
+    if (!ph.isValid) {
+      if (errEl) {
+        errEl.textContent = `Nömrəni ${ph.dial} koduna uyğun (${ph.maxDigits} rəqəmə qədər) düzgün daxil edin.`;
+      }
+      return;
+    }
+
+    const users = getUsersMap();
+    const key = username.toLowerCase();
+    if (users[key]) {
+      if (errEl) errEl.textContent = "Bu username artıq istifadə olunur.";
+      return;
+    }
+
+    users[key] = {
+      name,
+      username,
+      email,
+      password,
+      countryIndex: ph.countryIndex,
+      phoneDigits: ph.digits,
+      phone: ph.fullPhone,
+    };
+    saveUsersMap(users);
+    setSessionUsername(username);
+    updateAccountNavUI();
+    if ($("#order-auth-err")) $("#order-auth-err").textContent = "";
+    close();
+    return;
+  }
+
+  if (d === "do-reset-pass") {
+    const idVal = ($("#fp-id")?.value || "").trim().toLowerCase();
+    const newPass = $("#fp-newpass")?.value || "";
+    const errEl = $("#fp-err");
+    const okEl = $("#fp-ok");
+    if (errEl) errEl.textContent = "";
+    if (okEl) okEl.textContent = "";
+
+    const users = getUsersMap();
+    const entry = Object.entries(users).find(
+      ([, u]) => u.username.toLowerCase() === idVal || u.email.toLowerCase() === idVal,
+    );
+    if (!entry) {
+      if (errEl) errEl.textContent = "Bu username və ya e-poçt ilə hesab tapılmadı.";
+      return;
+    }
+    if (newPass.length < 4) {
+      if (errEl) errEl.textContent = "Yeni şifrə ən az 4 simvoldan ibarət olmalıdır.";
+      return;
+    }
+    entry[1].password = newPass;
+    saveUsersMap(users);
+    if (okEl) okEl.textContent = "Şifrə uğurla yeniləndi! İndi giriş edə bilərsiniz.";
+    return;
+  }
+
+  if (d === "save-prof") {
+    const user = getCurrentUser();
+    if (!user) return;
+    const name = ($("#prof-name")?.value || "").trim();
+    const email = ($("#prof-email")?.value || "").trim();
+    const ph = readPhoneField("prof");
+    const errEl = $("#prof-err");
+    const okEl = $("#prof-ok");
+    if (errEl) errEl.textContent = "";
+    if (okEl) okEl.textContent = "";
+
+    if (!name || !email.includes("@") || !ph.isValid) {
+      if (errEl) errEl.textContent = "Məlumatları və telefon nömrəsini düzgün daxil edin.";
+      return;
+    }
+    const users = getUsersMap();
+    const key = user.username.toLowerCase();
+    users[key] = {
+      ...users[key],
+      name,
+      email,
+      countryIndex: ph.countryIndex,
+      phoneDigits: ph.digits,
+      phone: ph.fullPhone,
+    };
+    saveUsersMap(users);
+    if (okEl) okEl.textContent = "Şəxsi məlumatlar yeniləndi.";
+    return;
+  }
+
+  if (d === "save-set") {
+    const code = $("#set-lang")?.value || "az";
+    if (code === "en") setLanguageByIndex(1, "en");
+    else if (code === "ru") setLanguageByIndex(2, "ru");
+    else setLanguageByIndex(0, code);
+    const okEl = $("#set-ok");
+    if (okEl) okEl.textContent = "Ayarlar yadda saxlanıldı.";
+    return;
+  }
+
+  if (d === "acc-logout-btn") {
+    setSessionUsername("");
+    updateAccountNavUI();
+    close();
+    return;
+  }
+
+  if (e.target.classList.contains("cancel-my-order")) {
+    const oid = e.target.dataset.oid;
+    if (oid) {
+      await del("orders", oid);
+      openAccountSectionModal("orders");
+    }
+    return;
+  }
+
+  if (d === "n1") {
+    const user = getCurrentUser();
+    if (!user) {
+      close();
+      openAuthModal("login", "Sifariş vermək üçün hesaba giriş etməlisiniz.");
+      return;
+    }
+    const ph = readPhoneField("ord");
+    sv = {
+      n: ($("#nm")?.value || "").trim(),
+      p: ph.fullPhone,
+      w: ($("#wi")?.value || "").trim(),
+    };
+    if (!sv.n || !ph.isValid || !sv.w) {
+      return ($("#e1").textContent = t("e1"));
+    }
+    open(
+      `<h3>${t("pt")}</h3><p style="color:var(--mut);margin:6px 0">${t("pp")}</p><input id="pk" maxlength="20" placeholder="İşçi kodu (məcburi deyil)"><div class="err" id="e2"></div><button type="button" class="btn" id="n2">${t("cf")}</button>`,
+    );
+    if ($("#pk")) $("#pk").onkeydown = (k) => k.key === "Enter" && $("#n2").click();
+  }
+
   if (d === "n2") {
-    const k = $("#pk").value.trim(),
-      w = cache.promos[k];
-    if (!/^\d{8}$/.test(k) || !w) return ($("#e2").textContent = t("e2"));
-    put("orders", "o" + Date.now(), {
+    const k = ($("#pk")?.value || "").trim();
+    let w = null;
+
+    if (k) {
+      w =
+        cache.promos[k] ||
+        Object.values(cache.promos || {}).find(
+          (item) => item && String(item.code || "").trim() === k,
+        );
+      if (!w) {
+        return ($("#e2").textContent = "Kod yanlışdır");
+      }
+    }
+
+    const user = getCurrentUser();
+    const orderData = {
       ts: Date.now(),
       name: sv.n,
       phone: sv.p,
+      username: user?.username || "",
+      userEmail: user?.email || "",
       wish: sv.w,
       items: [...sel].map((i) => S[i][1][0]).join(", "),
+      price: "Razılaşma yolu ilə",
+      status: "Hazırlanır",
       code: k,
-      worker: w.name || "",
-    })
+      worker: w ? w.name || "" : "",
+    };
+
+    put("orders", "o" + orderData.ts, orderData)
       .then(() => {
+        sendOrderToSheet(orderData);
         open(
-          `<h3>${t("ok")}</h3><p style="color:var(--mut);margin:10px 0">${t("okp")}</p><button class="btn" id="xx">${t("cl")}</button>`,
+          `<h3>${t("ok")}</h3><p style="color:var(--mut);margin:10px 0">${t("okp")}</p><button type="button" class="btn" id="xx">${t("cl")}</button>`,
         );
         sel.clear();
         applyLang();
@@ -453,13 +1165,35 @@ document.addEventListener("click", (e) => {
       .catch(() => ($("#e2").textContent = t("ef")));
   }
 });
+
+// Close country dropdown when clicking outside
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".country-picker")) {
+    document.querySelectorAll(".country-results.open").forEach((el) => el.classList.remove("open"));
+  }
+  if (!e.target.closest("#accNavWrap")) {
+    $("#accDropdown")?.classList.remove("open");
+  }
+});
+
+$("#accTrigger")?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const user = getCurrentUser();
+  if (!user) {
+    openAuthModal("login");
+    return;
+  }
+  $("#accDropdown")?.classList.toggle("open");
+});
+
 $("#md").onclick = (e) => e.target.id === "md" && close();
-// admin
+
+// ===== Admin Panel =====
 $("#ws").innerHTML = S.map((s, i) => `<option value="${i}">${s[1][0]}</option>`).join("");
 $("#pa").onclick = () => {
   const c = $("#pc").value.trim(),
     n = $("#pn").value.trim();
-  if (!/^\d{8}$/.test(c)) return ($("#pe").textContent = "Kod düz 8 rəqəm olmalıdır.");
+  if (!c) return ($("#pe").textContent = "Kodu daxil edin.");
   $("#pe").textContent = "";
   put("promos", c, { name: n, code: c })
     .then(() => {
@@ -467,6 +1201,7 @@ $("#pa").onclick = () => {
     })
     .catch(() => ($("#pe").textContent = "Yazmaq üçün admin kimi daxil ol."));
 };
+
 sub("promos", (p) => {
   $("#pl").innerHTML =
     Object.values(p)
@@ -476,18 +1211,21 @@ sub("promos", (p) => {
       )
       .join("") || "<tr><td>Hələ kod yoxdur</td></tr>";
 });
+
 $("#pl").onclick = (e) => {
   if (e.target.dataset.d) {
     e.preventDefault();
     del("promos", e.target.dataset.d);
   }
 };
+
 $("#wl").onclick = (e) => {
   if (e.target.dataset.w) {
     e.preventDefault();
     del("works", e.target.dataset.w);
   }
 };
+
 const shrink = (f) =>
   new Promise((ok, no) => {
     const r = new FileReader();
@@ -506,6 +1244,7 @@ const shrink = (f) =>
     };
     r.readAsDataURL(f);
   });
+
 $("#wa").onclick = async () => {
   const f = $("#wf").files[0],
     ti = $("#wt").value.trim();
@@ -524,17 +1263,76 @@ $("#wa").onclick = async () => {
     $("#we").textContent = "Paylaşmaq alınmadı (admin kimi daxil ol).";
   }
 };
+
 let first = true,
   seen = new Set();
+
+function exportOrdersCSV(ordersObj) {
+  const rows = Object.entries(ordersObj || {}).map(([, o]) => [
+    new Date(o.ts).toLocaleString("az"),
+    o.name || "",
+    o.username || "",
+    o.phone || "",
+    o.userEmail || o.email || "",
+    o.items || "",
+    o.price || "Razılaşma yolu ilə",
+    o.status || "Hazırlanır",
+    o.code || "",
+    o.worker || "",
+    (o.wish || "").replace(/\n/g, " "),
+  ]);
+
+  const headers = [
+    "Tarix",
+    "Ad",
+    "Username",
+    "Telefon",
+    "E-poçt",
+    "Xidmətlər",
+    "Qiymət",
+    "Status",
+    "Promo kod",
+    "İşçi",
+    "İstək",
+  ];
+  const csv = [headers, ...rows]
+    .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+    .join("\n");
+
+  const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "nexteam-sifarisler.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+if ($("#export-csv-btn")) {
+  $("#export-csv-btn").onclick = () => exportOrdersCSV(cache.orders);
+}
+
 sub("orders", (o) => {
-  const a = Object.entries(o).sort((x, y) => y[1].ts - x[1].ts);
-  $("#ol").innerHTML =
-    a
-      .map(
-        ([, x]) =>
-          `<tr><td>${new Date(x.ts).toLocaleString("az")}</td><td><b>${esc(x.name)}</b><br><a href="tel:${esc(x.phone)}" style="color:var(--m)">${esc(x.phone)}</a></td><td>${esc(x.items)}<br><i style="color:var(--mut)">${esc(x.wish)}</i></td><td>${esc(x.worker)}<br>${esc(x.code)}</td></tr>`,
-      )
-      .join("") || "<tr><td>Hələ sifariş yoxdur</td></tr>";
+  const a = Object.entries(o || {}).sort((x, y) => y[1].ts - x[1].ts);
+  if ($("#ol")) {
+    $("#ol").innerHTML =
+      a
+        .map(
+          ([id, x]) =>
+            `<tr>
+              <td>${new Date(x.ts).toLocaleString("az")}</td>
+              <td><b>${esc(x.name || "")}</b>${x.username ? `<br><small style="color:var(--mut)">@${esc(x.username)}</small>` : ""}<br><a href="tel:${esc(x.phone || "")}" style="color:var(--m)">${esc(x.phone || "")}</a></td>
+              <td>${esc(x.items || "")}<br><i style="color:var(--mut)">${esc(x.wish || "")}</i></td>
+              <td>${esc(x.worker || "")}<br>${esc(x.code || "")}</td>
+              <td>
+                <button class="btn" data-done="${esc(id)}" style="padding:6px 12px;font-size:0.8rem">Təsdiqlə</button>
+                <button class="btn o" data-cancel="${esc(id)}" style="padding:6px 12px;font-size:0.8rem;margin-top:4px">Ləğv et</button>
+              </td>
+            </tr>`,
+        )
+        .join("") || "<tr><td>Hələ sifariş yoxdur</td></tr>";
+  }
+
   a.forEach(([id, x]) => {
     if (!seen.has(id)) {
       seen.add(id);
@@ -543,6 +1341,22 @@ sub("orders", (o) => {
   });
   first = false;
 });
+
+if ($("#ol")) {
+  $("#ol").onclick = async (e) => {
+    const doneId = e.target.dataset.done;
+    const cancelId = e.target.dataset.cancel;
+    if (doneId) {
+      e.preventDefault();
+      await del("orders", doneId);
+    }
+    if (cancelId) {
+      e.preventDefault();
+      await del("orders", cancelId);
+    }
+  };
+}
+
 function notify(x) {
   const e = $("#toast");
   e.textContent = `🔔 Yeni sifariş: ${x.name} · ${x.phone}`;
@@ -561,6 +1375,21 @@ function notify(x) {
       new Notification("NexTeam: yeni sifariş", { body: x.name + " · " + x.phone });
   } catch (e) {}
 }
+
+// ===== Floating Contact Button =====
+const fabBtn = $("#fabBtn");
+const fabMenu = $("#fabMenu");
+if (fabBtn && fabMenu) {
+  fabBtn.onclick = (e) => {
+    e.stopPropagation();
+    fabMenu.classList.toggle("open");
+  };
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#fabWrap")) fabMenu.classList.remove("open");
+  });
+}
+
+// ===== Card tilt effect =====
 document.addEventListener("pointermove", (e) => {
   const c = e.target.closest && e.target.closest(".card");
   if (!c) return;
@@ -579,7 +1408,8 @@ document.addEventListener("pointerout", (e) => {
     c.style.setProperty("--ry", "0deg");
   }
 });
-// router
+
+// ===== Router =====
 let view = "";
 function route() {
   const h = location.hash,
@@ -611,9 +1441,12 @@ function route() {
   watch();
   frame();
 }
+
 addEventListener("hashchange", route);
 applyLang();
+updateAccountNavUI();
 route();
+
 (async () => {
   try {
     const u = window.claude && (await claude.use("user"));
