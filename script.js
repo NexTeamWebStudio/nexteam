@@ -17,6 +17,7 @@ const esc = (s) =>
 
 const toast = (m) => {
   const t = $("#toast");
+  if (!t) return;
   t.textContent = m;
   t.classList.add("on");
   clearTimeout(toast.t);
@@ -185,11 +186,7 @@ const T = {
   e3: ["Düzgün email ünvanı daxil edin.", "Enter a valid email address.", "Введите корректный email."],
   e4: ["Kateqoriya seçin.", "Please select a category.", "Выберите категорию."],
   e5: ["Sifariş vermək üçün əvvəlcə hesaba daxil olun!", "Please log in to your account before placing an order!", "Сначала войдите в аккаунт, чтобы оформить заказ!"],
-  ok: [
-    "Qeydə alındı! Kodunuz: ",
-    "Submitted! Your code: ",
-    "Принято! Ваш код: ",
-  ],
+  ok: ["Qeydə alındı! Kodunuz: ", "Submitted! Your code: ", "Принято! Ваш код: "],
   nf: ["Sifariş tapılmadı.", "Order not found.", "Заказ не найден."],
   be: ["Xəta", "Error", "Ошибка"],
   ef: [
@@ -442,7 +439,7 @@ function renderCountryList(query = "") {
 
   box.innerHTML = filtered
     .map(
-      (c, i) =>
+      (c) =>
         `<div class="country-item" data-cidx="${COUNTRIES.indexOf(c)}"><div>${esc(c[k] || c.az)}</div><span>${esc(c.code)}</span></div>`
     )
     .join("");
@@ -453,7 +450,9 @@ function renderCountryList(query = "") {
       const c = COUNTRIES[+el.dataset.cidx];
       if (!c) return;
       selectedCountry = c;
-      $("#countrySearch").value = `${c[langKey()] || c.az} (${c.code})`;
+      if ($("#countrySearch")) {
+        $("#countrySearch").value = `${c[langKey()] || c.az} (${c.code})`;
+      }
       box.classList.remove("open");
       const ph = $("#ph");
       if (ph) ph.value = formatPhoneByCountry(ph.value, selectedCountry);
@@ -511,20 +510,20 @@ function updateAccountNavUI() {
 }
 
 function openAuthModal(tab = "login") {
-  $("#authErr").textContent = "";
-  $("#authOk").textContent = "";
-  $("#authResetBox").style.display = "none";
+  if ($("#authErr")) $("#authErr").textContent = "";
+  if ($("#authOk")) $("#authOk").textContent = "";
+  if ($("#authResetBox")) $("#authResetBox").style.display = "none";
   switchAuthTab(tab);
-  $("#authMd").classList.add("on");
+  $("#authMd")?.classList.add("on");
 }
 
 function switchAuthTab(tab) {
   $$("#authMd .auth-tab").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
-  $("#authLoginForm").style.display = tab === "login" ? "block" : "none";
-  $("#authRegForm").style.display = tab === "reg" ? "block" : "none";
-  $("#authResetBox").style.display = "none";
-  $("#authErr").textContent = "";
-  $("#authOk").textContent = "";
+  if ($("#authLoginForm")) $("#authLoginForm").style.display = tab === "login" ? "block" : "none";
+  if ($("#authRegForm")) $("#authRegForm").style.display = tab === "reg" ? "block" : "none";
+  if ($("#authResetBox")) $("#authResetBox").style.display = "none";
+  if ($("#authErr")) $("#authErr").textContent = "";
+  if ($("#authOk")) $("#authOk").textContent = "";
 }
 
 function renderUserOrdersModal() {
@@ -552,19 +551,19 @@ function renderUserOrdersModal() {
 function renderProfileModal() {
   const user = getCurrentUser();
   if (!user) return;
-  $("#profName").value = user.fullName || "";
-  $("#profEmail").value = user.email || "";
-  $("#profPhone").value = user.phone || "";
-  $("#profMsg").textContent = "";
+  if ($("#profName")) $("#profName").value = user.fullName || "";
+  if ($("#profEmail")) $("#profEmail").value = user.email || "";
+  if ($("#profPhone")) $("#profPhone").value = user.phone || "";
+  if ($("#profMsg")) $("#profMsg").textContent = "";
 }
 
 function renderSettingsModal() {
   const user = getCurrentUser();
   if (!user) return;
-  $("#setLangSel").value = String(L);
-  $("#setOldPass").value = "";
-  $("#setNewPass").value = "";
-  $("#setMsg").textContent = "";
+  if ($("#setLangSel")) $("#setLangSel").value = String(L);
+  if ($("#setOldPass")) $("#setOldPass").value = "";
+  if ($("#setNewPass")) $("#setNewPass").value = "";
+  if ($("#setMsg")) $("#setMsg").textContent = "";
 }
 
 // ===== Language Application =====
@@ -575,42 +574,57 @@ function applyLang() {
     if (k === "ht") e.innerHTML = t(k);
     else e.textContent = t(k);
   });
-  $$("[data-p]").forEach((e) => (e.placeholder = t(e.dataset.p)));
-  $("#mqi").innerHTML = M.concat(M)
-    .map((x) => `<span>${x}</span>`)
-    .join("");
-  $("#grid").innerHTML = S.map(
-    (s, i) =>
-      `<a class="card rv z" style="--d:${i * 0.06}s" href="#service-${i}"><div class="i">${s[0]}</div><h3>${s[1][L]}</h3><p>${s[2][L]}</p></a>`
-  ).join("");
-  $("#cats").innerHTML = S.map(
-    (s, i) =>
-      `<div class="card" data-i="${i}"><div class="i">${s[0]}</div><h3>${s[1][L]}</h3></div>`
-  ).join("");
-  $$("#cats .card").forEach((c) => {
-    c.onclick = () => {
-      $$("#cats .card").forEach((x) => x.classList.remove("on"));
-      c.classList.add("on");
-      $("#cat").value = S[c.dataset.i][1][L];
-    };
+  $$("[data-p]").forEach((e) => {
+    e.placeholder = t(e.dataset.p);
   });
+
+  if ($("#mqi")) {
+    $("#mqi").innerHTML = M.concat(M)
+      .map((x) => `<span>${x}</span>`)
+      .join("");
+  }
+
+  const svcGrid = $("#svc") || $("#grid");
+  if (svcGrid) {
+    svcGrid.innerHTML = S.map(
+      (s, i) =>
+        `<a class="card rv z" style="--d:${i * 0.06}s" href="#service-${i}"><div class="i">${s[0]}</div><h3>${s[1][L]}</h3><p>${s[2][L]}</p></a>`
+    ).join("");
+  }
+
+  const catGrid = $("#cat") && $("#cat").classList.contains("grid") ? $("#cat") : $("#cats");
+  if (catGrid) {
+    catGrid.innerHTML = S.map(
+      (s, i) =>
+        `<div class="card" data-i="${i}"><div class="i">${s[0]}</div><h3>${s[1][L]}</h3></div>`
+    ).join("");
+    catGrid.querySelectorAll(".card").forEach((c) => {
+      c.onclick = () => {
+        catGrid.querySelectorAll(".card").forEach((x) => x.classList.remove("on"));
+        c.classList.add("on");
+        const catInput = $('input#cat, input[name="cat"]');
+        if (catInput) catInput.value = S[c.dataset.i][1][L];
+        if ($("#go")) $("#go").disabled = false;
+      };
+    });
+  }
+
   if ($("#countrySearch")) {
     $("#countrySearch").value = `${selectedCountry[langKey()] || selectedCountry.az} (${selectedCountry.code})`;
   }
-  cap();
+  cap(true);
   if (curS >= 0) renderSP(curS);
   updateAccountNavUI();
   watch();
 }
 
-$$("#lg b").forEach(
-  (b) =>
-    (b.onclick = () => {
-      L = +b.dataset.l;
-      $$("#lg b").forEach((x) => x.classList.toggle("on", x === b));
-      applyLang();
-    })
-);
+$$("#lg b").forEach((b) => {
+  b.onclick = () => {
+    L = +b.dataset.l;
+    $$("#lg b").forEach((x) => x.classList.toggle("on", x === b));
+    applyLang();
+  };
+});
 
 // ===== Reveal & 3D Tilt =====
 let io;
@@ -642,8 +656,9 @@ document.addEventListener("mousemove", (e) => {
 });
 
 document.addEventListener("mouseleave", (e) => {
-  if (e.target.closest?.(".card"))
+  if (e.target.closest?.(".card")) {
     e.target.closest(".card").style.cssText += "--rx:0deg;--ry:0deg";
+  }
 });
 
 // ===== Laptop Scroll Scene & Floating Chips =====
@@ -651,60 +666,97 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const seg = (p, a, b) => clamp((p - a) / (b - a));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-$("#stage").insertAdjacentHTML(
-  "beforeend",
-  CH.map(
-    (c, i) =>
-      `<div class="chip" data-i="${i}"><span>${c[0]}</span></div>`
-  ).join("")
-);
+const chipsContainer = $("#chips") || $("#stage");
+if (chipsContainer && !chipsContainer.querySelector(".chip")) {
+  chipsContainer.insertAdjacentHTML(
+    "beforeend",
+    CH.map((c, i) => `<div class="chip" data-i="${i}"><span>${c[0]}</span></div>`).join("")
+  );
+}
 
 let lastSt = -1;
 function cap(force) {
-  const p = clamp(
-      - $("#scene").getBoundingClientRect().top /
-        ($("#scene").offsetHeight - innerHeight)
-    ),
-    st = Math.min(3, Math.floor(p * 4));
+  const scene = $("#scene");
+  const capEl = $("#cap");
+  if (!scene || !capEl) return;
+  const maxScroll = Math.max(1, scene.offsetHeight - innerHeight);
+  const p = clamp(-scene.getBoundingClientRect().top / maxScroll);
+  const st = Math.min(3, Math.floor(p * 4));
   if (st === lastSt && !force) return;
   lastSt = st;
-  const [k, v] = T.st[L][st * 2],
-    [_, h] = T.st[L][st * 2 + 1];
-  $("#cap").innerHTML = `<div class="cp" key="${st}"><small>${k} · ${v}</small><b>${h}</b><div class="dt">${[0, 1, 2, 3]
+  const [k, v] = T.st[L][st * 2];
+  const [, h] = T.st[L][st * 2 + 1];
+  capEl.innerHTML = `<div class="cp" key="${st}"><small>${k} · ${v}</small><b>${h}</b><div class="dt">${[0, 1, 2, 3]
     .map((i) => `<i class="${i === st ? "on" : ""}"></i>`)
     .join("")}</div></div>`;
 }
 
 function frame() {
-  const r = $("#scene").getBoundingClientRect(),
-    p = clamp(-r.top / (r.height - innerHeight)),
-    mob = innerWidth < 760;
-  $("#stage").style.background = `hsl(${256 + Math.sin(p * Math.PI) * 14},${62 + p * 18}%,${18 + Math.sin(p * Math.PI) * 7}%)`;
-  const o = ease(seg(p, 0, 0.25)),
-    z = ease(seg(p, 0.55, 0.9));
-  $(".lap").style.cssText = `--w:${mob ? "88vw" : "min(760px,56vw)"};transform:translateY(${(1 - o) * 32 - z * 10}vh) scale(${0.68 + o * 0.32 + z * 1.9})`;
-  $(".lid").style.transform = `rotateX(${(1 - o) * -72}deg)`;
-  $(".bs").style.opacity = 1 - z;
-  const s = $(".scr");
-  s.style.setProperty("--k", ease(seg(p, 0.22, 0.42)));
-  s.style.setProperty("--k2", ease(seg(p, 0.36, 0.5)));
-  s.style.setProperty("--k3", ease(seg(p, 0.46, 0.58)));
-  $("#glow").style.opacity = z * 0.85;
-  $("#ttl").style.cssText = `opacity:${1 - seg(p, 0.05, 0.2)};transform:translateY(${-p * 90}px)`;
-  $("#hint").style.opacity = 1 - seg(p, 0, 0.08);
+  const scene = $("#scene");
+  const stage = $("#stage");
+  if (!scene || !stage) return;
+
+  const r = scene.getBoundingClientRect();
+  const maxScroll = Math.max(1, r.height - innerHeight);
+  const p = clamp(-r.top / maxScroll);
+  const mob = innerWidth < 760;
+
+  stage.style.background = `hsl(${256 + Math.sin(p * Math.PI) * 14},${62 + p * 18}%,${18 + Math.sin(p * Math.PI) * 7}%)`;
+
+  const o = ease(seg(p, 0, 0.25));
+  const z = ease(seg(p, 0.58, 0.92));
+
+  const lap = $("#lap") || $(".lap");
+  if (lap) {
+    lap.style.setProperty("--w", mob ? "88vw" : "min(760px, 56vw)");
+    const yOff = -45 + (1 - o) * 18 - z * 6;
+    const sc = 0.75 + o * 0.25 + z * 1.6;
+    lap.style.transform = `translate(-50%, ${yOff}%) scale(${sc})`;
+    lap.style.opacity = String(1 - ease(seg(p, 0.88, 1)));
+  }
+
+  const lid = $("#lid") || $(".lid");
+  if (lid) {
+    lid.style.transform = `rotateX(${(1 - o) * -68}deg)`;
+  }
+
+  const bs = $(".bs");
+  if (bs) {
+    bs.style.opacity = String(1 - z);
+  }
+
+  const scr = $(".scr");
+  if (scr) {
+    scr.style.setProperty("--k", String(ease(seg(p, 0.2, 0.42))));
+    scr.style.setProperty("--k2", String(ease(seg(p, 0.35, 0.5))));
+    scr.style.setProperty("--k3", String(ease(seg(p, 0.46, 0.58))));
+  }
+
+  if ($("#glow")) $("#glow").style.opacity = String(z * 0.75);
+  if ($("#ttl")) {
+    $("#ttl").style.opacity = String(1 - seg(p, 0.04, 0.18));
+    $("#ttl").style.transform = `translate3d(0, ${-p * 80}px, 0)`;
+  }
+  if ($("#hint")) $("#hint").style.opacity = String(1 - seg(p, 0, 0.08));
+
   $$(".chip").forEach((c) => {
-    const [_, x, y] = CH[c.dataset.i],
-      sp = 0.7 + (c.dataset.i % 3) * 0.25,
-      m = mob ? 0.52 : 1;
-    c.style.transform = `translate(-50%,-50%) translate3d(${x * m}vw,${y * m + (0.45 - p) * 190 * sp}vh,${(0.5 - p) * 160}px) rotate(${(p - 0.5) * 28 * (c.dataset.i % 2 ? 1 : -1)}deg) scale(${1 - z * 0.5})`;
-    c.style.opacity = (1 - z) * 0.92;
+    const item = CH[+c.dataset.i];
+    if (!item) return;
+    const [, x, y] = item;
+    const sp = 0.65 + (+c.dataset.i % 3) * 0.2;
+    const m = mob ? 0.48 : 0.95;
+    c.style.transform = `translate(-50%, -50%) translate3d(${x * m}vw, ${y * m + (0.45 - p) * 150 * sp}vh, 0) rotate(${(p - 0.5) * 22 * (+c.dataset.i % 2 ? 1 : -1)}deg) scale(${Math.max(0.4, 1 - z * 0.55)})`;
+    c.style.opacity = String((1 - z) * 0.9);
   });
+
   cap();
 }
 
 addEventListener("scroll", () => {
-  $("#bar").style.width =
-    (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 100 + "%";
+  if ($("#bar")) {
+    $("#bar").style.width =
+      (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 100 + "%";
+  }
   frame();
 });
 addEventListener("resize", frame);
@@ -716,15 +768,21 @@ function renderSP(i) {
   curS = i;
   const s = S[i],
     n = s[1][L];
-  $("#spc").innerHTML = `<div class="i" style="font-size:3rem">${s[0]}</div><h1>${n}</h1><p style="color:var(--mut);font-size:1.1rem;margin:10px 0 20px">${s[3][L]}</p><div class="vis">${V[i]()}</div><h3>${t("wt")}</h3><div class="grid" style="margin:14px 0 28px">${W.map(
-    (w) => `<div class="card wk"><img src="${w[3]}" alt="${w[L]}" loading="lazy"><b>${w[L]}</b></div>`
-  ).join("")}</div><h3>${t("pt")}</h3><div class="steps">${PR.map(
-    (x, j) => `<div><b>${j + 1}</b><span>${x[L]}</span></div>`
-  ).join("")}</div><div style="margin-top:26px"><button class="btn" id="ordS">${t("ot")}</button></div>`;
-  $("#ordS").onclick = () => {
-    $("#cat").value = n;
-    location.hash = "#sifaris";
-  };
+  if ($("#spc")) {
+    $("#spc").innerHTML = `<div class="i" style="font-size:3rem">${s[0]}</div><h1>${n}</h1><p style="color:var(--mut);font-size:1.1rem;margin:10px 0 20px">${s[3][L]}</p><div class="vis">${V[i]()}</div><h3>${t("wt")}</h3><div class="grid" style="margin:14px 0 28px">${W.map(
+      (w) => `<div class="card wk"><img src="${w[3]}" alt="${w[L]}" loading="lazy"><b>${w[L]}</b></div>`
+    ).join("")}</div><h3>${t("pt")}</h3><div class="steps">${PR.map(
+      (x, j) => `<div><b>${j + 1}</b><span>${x[L]}</span></div>`
+    ).join("")}</div><div style="margin-top:26px"><button type="button" class="btn" id="ordS">${t("ot")}</button></div>`;
+    const ordS = $("#ordS");
+    if (ordS) {
+      ordS.onclick = () => {
+        const catInput = $('input#cat, input[name="cat"]');
+        if (catInput) catInput.value = n;
+        location.hash = "#sifaris";
+      };
+    }
+  }
   clearInterval(tmr);
   if (i === 2) {
     let k = 0;
@@ -748,19 +806,23 @@ function route() {
     lastMainScrollY = window.scrollY || 0;
   }
 
-  $("#site").style.display = v === "w" ? "" : "none";
-  $("#sp").style.display = v === "s" ? "" : "none";
-  $("#admin").style.display = v === "a" ? "" : "none";
-  $("#adm").style.display = window.CAN ? "" : "none";
-  $("#deny").textContent = window.CAN ? "" : "Giriş yoxdur.";
+  if ($("#site")) $("#site").style.display = v === "w" ? "" : "none";
+  if ($("#sp")) $("#sp").style.display = v === "s" ? "" : "none";
+  if ($("#admin")) $("#admin").style.display = v === "a" ? "" : "none";
+  if ($("#adm")) $("#adm").style.display = window.CAN ? "" : "none";
+  if ($("#deny")) $("#deny").textContent = window.CAN ? "" : "Giriş yoxdur.";
+
   if (m) renderSP(+m[1]);
   else curS = -1;
+
   if (v !== view) {
     if (v === "s" || view === "s") {
       const c = $("#cur");
-      c.classList.remove("go");
-      void c.offsetWidth;
-      c.classList.add("go");
+      if (c) {
+        c.classList.remove("go");
+        void c.offsetWidth;
+        c.classList.add("go");
+      }
     }
     if (v !== "s") clearInterval(tmr);
     const prevView = view;
@@ -776,10 +838,11 @@ function route() {
     } else {
       scrollTo(0, 0);
     }
-    if (v === "a" && window.CAN)
+    if (v === "a" && window.CAN) {
       try {
         Notification.requestPermission();
       } catch (e) {}
+    }
   }
   watch();
   frame();
@@ -788,31 +851,46 @@ addEventListener("hashchange", route);
 
 // ===== Order Submission & Tracking =====
 function send(d) {
-  if (SHEET_WEBHOOK_URL)
+  if (SHEET_WEBHOOK_URL) {
     fetch(SHEET_WEBHOOK_URL, {
       method: "POST",
       mode: "no-cors",
       body: JSON.stringify(d),
     }).catch(() => {});
+  }
 }
 
-$("#send").onclick = () => {
+$("#go")?.addEventListener("click", () => {
   const user = getCurrentUser();
   if (!user) {
-    $("#err").textContent = t("e5");
+    if ($("#order-auth-err")) $("#order-auth-err").textContent = t("e5");
+    toast(t("e5"));
+    openAuthModal("login");
+    return;
+  }
+  if ($("#order-auth-err")) $("#order-auth-err").textContent = "";
+  $("#orderFormBox")?.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+$("#send")?.addEventListener("click", () => {
+  const user = getCurrentUser();
+  if (!user) {
+    if ($("#err")) $("#err").textContent = t("e5");
     toast(t("e5"));
     openAuthModal("login");
     return;
   }
 
-  const nm = $("#nm").value.trim(),
-    ph = $("#ph").value.trim(),
-    em = $("#em").value.trim(),
-    ct = $("#cat").value.trim(),
-    nt = $("#nt").value.trim();
-  const digitsCount = ph.replace(/\D/g, "").replace(new RegExp("^" + selectedCountry.code.replace(/\D/g, "")), "").length;
+  const nm = $("#nm")?.value.trim() || "";
+  const ph = $("#ph")?.value.trim() || "";
+  const em = $("#em")?.value.trim() || "";
+  const ct = $('input#cat, input[name="cat"]')?.value.trim() || "";
+  const nt = $("#nt")?.value.trim() || "";
+  const digitsCount = ph
+    .replace(/\D/g, "")
+    .replace(new RegExp("^" + selectedCountry.code.replace(/\D/g, "")), "").length;
 
-  $("#err").textContent = !nm
+  const errMsg = !nm
     ? t("e1")
     : digitsCount < Math.min(7, selectedCountry.digits)
     ? t("e2")
@@ -821,7 +899,9 @@ $("#send").onclick = () => {
     : !ct
     ? t("e4")
     : "";
-  if ($("#err").textContent) return;
+
+  if ($("#err")) $("#err").textContent = errMsg;
+  if (errMsg) return;
 
   const code = "NT-" + Math.floor(1000 + Math.random() * 9000);
   const rec = {
@@ -840,44 +920,51 @@ $("#send").onclick = () => {
   orders.unshift(rec);
   saveLocalOrders(orders);
   send({ action: "order", ...rec });
-  $("#ok").textContent = t("ok") + code;
+  if ($("#ok")) $("#ok").textContent = t("ok") + code;
   toast(code);
-  $("#nt").value = "";
-};
+  if ($("#nt")) $("#nt").value = "";
+});
 
-$("#trBtn").onclick = () => {
-  $("#md").classList.add("on");
-  $("#tin").value = "";
-  $("#tres").textContent = "";
-};
-$("#tgo").onclick = () => {
-  const q = $("#tin").value.trim().toUpperCase();
+$("#trBtn")?.addEventListener("click", () => {
+  $("#md")?.classList.add("on");
+  if ($("#tin")) $("#tin").value = "";
+  if ($("#tres")) $("#tres").textContent = "";
+});
+
+$("#tgo")?.addEventListener("click", () => {
+  const q = ($("#tin")?.value || "").trim().toUpperCase();
   const found = getLocalOrders().find((o) => String(o.code || "").toUpperCase() === q);
-  if (found) {
-    $("#tres").innerHTML = `<b>${esc(found.code)}</b> — ${esc(found.cat)}<br><span style="color:var(--a)">${esc(ST[found.st || 0][L])}</span>`;
-  } else {
-    $("#tres").textContent = t("nf");
+  if ($("#tres")) {
+    $("#tres").innerHTML = found
+      ? `<b>${esc(found.code)}</b> — ${esc(found.cat)}<br><span style="color:var(--a)">${esc(ST[found.st || 0][L])}</span>`
+      : esc(t("nf"));
   }
-};
-$("#tcl").onclick = () => $("#md").classList.remove("on");
-$("#md").onclick = (e) => {
+});
+
+$("#tcl")?.addEventListener("click", () => $("#md")?.classList.remove("on"));
+$("#md")?.addEventListener("click", (e) => {
   if (e.target === $("#md")) $("#md").classList.remove("on");
-};
+});
 
 // ===== Admin Panel =====
-$("#in").onclick = () => {
-  if ($("#pw").value === PASS) {
+$("#in")?.addEventListener("click", () => {
+  if ($("#pw")?.value === PASS) {
     localStorage.setItem("nt_adm", "1");
     location.reload();
-  } else $("#perr").textContent = "Yanlış şifrə";
-};
-$("#out").onclick = () => {
+  } else if ($("#perr")) {
+    $("#perr").textContent = "Yanlış şifrə";
+  }
+});
+
+$("#out")?.addEventListener("click", () => {
   localStorage.removeItem("nt_adm");
   location.reload();
-};
+});
 
 const draw = (rows) => {
-  $("#tb").innerHTML = rows
+  const tb = $("#tb");
+  if (!tb) return;
+  tb.innerHTML = rows
     .map(
       (r, idx) =>
         `<tr><td><b>${esc(r.code)}</b><br><small>${esc(r.date || "")}</small></td><td>${esc(r.name)}<br><small>${esc(r.phone || "")} · ${esc(r.email || "")}</small></td><td>${esc(r.cat)}<br><small>${esc(r.note || "")}</small></td><td><select data-idx="${idx}">${ST.map(
@@ -885,22 +972,22 @@ const draw = (rows) => {
         ).join("")}</select></td></tr>`
     )
     .join("");
-  $$("#tb select").forEach(
-    (sel) =>
-      (sel.onchange = () => {
-        const list = getLocalOrders();
-        const i = +sel.dataset.idx;
-        if (list[i]) {
-          list[i].st = +sel.value;
-          saveLocalOrders(list);
-          send({ action: "status", code: list[i].code, st: list[i].st });
-          toast("Yeniləndi");
-        }
-      })
-  );
+  tb.querySelectorAll("select").forEach((sel) => {
+    sel.onchange = () => {
+      const list = getLocalOrders();
+      const i = +sel.dataset.idx;
+      if (list[i]) {
+        list[i].st = +sel.value;
+        saveLocalOrders(list);
+        send({ action: "status", code: list[i].code, st: list[i].st });
+        toast("Yeniləndi");
+      }
+    };
+  });
 };
 
-$("#exp").onclick = () => {
+const exportBtn = $("#exp") || $("#export-csv-btn");
+exportBtn?.addEventListener("click", () => {
   const rows = getLocalOrders();
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
@@ -922,27 +1009,30 @@ $("#exp").onclick = () => {
   );
   a.download = "nexteam-orders.csv";
   a.click();
-};
+});
 
 // ===== Contact Form =====
-$("#fsend").onclick = () => {
-  const n = $("#fn").value.trim(),
-    e = $("#fe").value.trim(),
-    m = $("#fm").value.trim();
+$("#fsend")?.addEventListener("click", () => {
+  const n = $("#fn")?.value.trim() || "";
+  const e = $("#fe")?.value.trim() || "";
+  const m = $("#fm")?.value.trim() || "";
   if (!n || !e || !m) {
-    $("#ferr").textContent = t("ef");
-    $("#fok").textContent = "";
+    if ($("#ferr")) $("#ferr").textContent = t("ef");
+    if ($("#fok")) $("#fok").textContent = "";
     return;
   }
-  $("#ferr").textContent = "";
+  if ($("#ferr")) $("#ferr").textContent = "";
   send({ action: "contact", name: n, email: e, msg: m });
-  $("#fok").textContent = t("es");
+  if ($("#fok")) $("#fok").textContent = t("es");
   toast("✓");
-  $("#fn").value = $("#fe").value = $("#fm").value = "";
-};
+  if ($("#fn")) $("#fn").value = "";
+  if ($("#fe")) $("#fe").value = "";
+  if ($("#fm")) $("#fm").value = "";
+});
 
 // ===== Account UI Events =====
-$("#accNavBtn")?.addEventListener("click", (e) => {
+const accBtn = $("#accTrigger") || $("#accNavBtn");
+accBtn?.addEventListener("click", (e) => {
   e.stopPropagation();
   const user = getCurrentUser();
   if (!user) {
@@ -962,61 +1052,59 @@ $$("#authMd .auth-tab").forEach((btn) => {
   btn.onclick = () => switchAuthTab(btn.dataset.tab);
 });
 
-$("#authCloseBtn")?.addEventListener("click", () => $("#authMd").classList.remove("on"));
+$("#authCloseBtn")?.addEventListener("click", () => $("#authMd")?.classList.remove("on"));
 $("#authMd")?.addEventListener("click", (e) => {
   if (e.target === $("#authMd")) $("#authMd").classList.remove("on");
 });
 
 $("#loginSubmitBtn")?.addEventListener("click", () => {
-  const id = $("#loginId").value.trim().toLowerCase();
-  const pw = $("#loginPass").value;
+  const id = ($("#loginId")?.value || "").trim().toLowerCase();
+  const pw = $("#loginPass")?.value || "";
   if (!id || !pw) {
-    $("#authErr").textContent = "İstifadəçi adı/email və şifrə daxil edin.";
+    if ($("#authErr")) $("#authErr").textContent = "İstifadəçi adı/email və şifrə daxil edin.";
     return;
   }
   const users = getUsers();
   const found = users.find(
-    (u) =>
-      u.username.toLowerCase() === id ||
-      (u.email && u.email.toLowerCase() === id)
+    (u) => u.username.toLowerCase() === id || (u.email && u.email.toLowerCase() === id)
   );
   if (!found || found.password !== pw) {
-    $("#authErr").textContent = "Hesab tapılmadı və ya şifrə yanlışdır.";
+    if ($("#authErr")) $("#authErr").textContent = "Hesab tapılmadı və ya şifrə yanlışdır.";
     return;
   }
   setSessionUsername(found.username);
-  $("#authMd").classList.remove("on");
+  $("#authMd")?.classList.remove("on");
   updateAccountNavUI();
   toast(`@${found.username}`);
 });
 
 $("#regSubmitBtn")?.addEventListener("click", () => {
-  const uname = $("#regUsername").value.trim().replace(/^@+/, "");
-  const fullName = $("#regName").value.trim();
-  const email = $("#regEmail").value.trim();
-  const phone = $("#regPhone").value.trim();
-  const pw = $("#regPass").value;
+  const uname = ($("#regUsername")?.value || "").trim().replace(/^@+/, "");
+  const fullName = ($("#regName")?.value || "").trim();
+  const email = ($("#regEmail")?.value || "").trim();
+  const phone = ($("#regPhone")?.value || "").trim();
+  const pw = $("#regPass")?.value || "";
 
   if (!uname || uname.length < 3) {
-    $("#authErr").textContent = "İstifadəçi adı ən az 3 simvol olmalıdır.";
+    if ($("#authErr")) $("#authErr").textContent = "İstifadəçi adı ən az 3 simvol olmalıdır.";
     return;
   }
   if (!fullName) {
-    $("#authErr").textContent = t("e1");
+    if ($("#authErr")) $("#authErr").textContent = t("e1");
     return;
   }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    $("#authErr").textContent = t("e3");
+    if ($("#authErr")) $("#authErr").textContent = t("e3");
     return;
   }
   if (!pw || pw.length < 4) {
-    $("#authErr").textContent = "Şifrə ən az 4 simvol olmalıdır.";
+    if ($("#authErr")) $("#authErr").textContent = "Şifrə ən az 4 simvol olmalıdır.";
     return;
   }
 
   const users = getUsers();
   if (users.some((u) => u.username.toLowerCase() === uname.toLowerCase())) {
-    $("#authErr").textContent = "Bu istifadəçi adı artıq mövcuddur.";
+    if ($("#authErr")) $("#authErr").textContent = "Bu istifadəçi adı artıq mövcuddur.";
     return;
   }
 
@@ -1024,26 +1112,26 @@ $("#regSubmitBtn")?.addEventListener("click", () => {
   users.push(newUser);
   saveUsers(users);
   setSessionUsername(newUser.username);
-  $("#authMd").classList.remove("on");
+  $("#authMd")?.classList.remove("on");
   updateAccountNavUI();
   toast(`@${newUser.username}`);
 });
 
 $("#forgotPassBtn")?.addEventListener("click", () => {
-  $("#authLoginForm").style.display = "none";
-  $("#authRegForm").style.display = "none";
-  $("#authResetBox").style.display = "block";
-  $("#authErr").textContent = "";
-  $("#authOk").textContent = "";
+  if ($("#authLoginForm")) $("#authLoginForm").style.display = "none";
+  if ($("#authRegForm")) $("#authRegForm").style.display = "none";
+  if ($("#authResetBox")) $("#authResetBox").style.display = "block";
+  if ($("#authErr")) $("#authErr").textContent = "";
+  if ($("#authOk")) $("#authOk").textContent = "";
 });
 
 $("#backToLoginBtn")?.addEventListener("click", () => switchAuthTab("login"));
 
 $("#resetSubmitBtn")?.addEventListener("click", () => {
-  const id = $("#resetId").value.trim().toLowerCase();
-  const newPw = $("#resetNewPass").value;
+  const id = ($("#resetId")?.value || "").trim().toLowerCase();
+  const newPw = $("#resetNewPass")?.value || "";
   if (!id || !newPw || newPw.length < 4) {
-    $("#authErr").textContent = "Email/username və ən az 4 simvollu yeni şifrə daxil edin.";
+    if ($("#authErr")) $("#authErr").textContent = "Email/username və ən az 4 simvollu yeni şifrə daxil edin.";
     return;
   }
   const users = getUsers();
@@ -1051,13 +1139,13 @@ $("#resetSubmitBtn")?.addEventListener("click", () => {
     (u) => u.username.toLowerCase() === id || (u.email && u.email.toLowerCase() === id)
   );
   if (idx === -1) {
-    $("#authErr").textContent = "Bu məlumatla hesab tapılmadı.";
+    if ($("#authErr")) $("#authErr").textContent = "Bu məlumatla hesab tapılmadı.";
     return;
   }
   users[idx].password = newPw;
   saveUsers(users);
-  $("#authErr").textContent = "";
-  $("#authOk").textContent = "Şifrə uğurla yeniləndi! İndi daxil ola bilərsiniz.";
+  if ($("#authErr")) $("#authErr").textContent = "";
+  if ($("#authOk")) $("#authOk").textContent = "Şifrə uğurla yeniləndi! İndi daxil ola bilərsiniz.";
 });
 
 $$("#accDropdown button[data-acc-act]").forEach((btn) => {
@@ -1065,18 +1153,18 @@ $$("#accDropdown button[data-acc-act]").forEach((btn) => {
     const act = btn.dataset.accAct;
     $("#accDropdown")?.classList.remove("open");
     if (act === "track") {
-      $("#md").classList.add("on");
-      $("#tin").value = "";
-      $("#tres").textContent = "";
+      $("#md")?.classList.add("on");
+      if ($("#tin")) $("#tin").value = "";
+      if ($("#tres")) $("#tres").textContent = "";
     } else if (act === "orders") {
       renderUserOrdersModal();
-      $("#userOrdersMd").classList.add("on");
+      $("#userOrdersMd")?.classList.add("on");
     } else if (act === "profile") {
       renderProfileModal();
-      $("#profileMd").classList.add("on");
+      $("#profileMd")?.classList.add("on");
     } else if (act === "settings") {
       renderSettingsModal();
-      $("#settingsMd").classList.add("on");
+      $("#settingsMd")?.classList.add("on");
     } else if (act === "logout") {
       setSessionUsername("");
       updateAccountNavUI();
@@ -1085,18 +1173,18 @@ $$("#accDropdown button[data-acc-act]").forEach((btn) => {
   };
 });
 
-$("#userOrdersClose")?.addEventListener("click", () => $("#userOrdersMd").classList.remove("on"));
-$("#profileClose")?.addEventListener("click", () => $("#profileMd").classList.remove("on"));
-$("#settingsClose")?.addEventListener("click", () => $("#settingsMd").classList.remove("on"));
+$("#userOrdersClose")?.addEventListener("click", () => $("#userOrdersMd")?.classList.remove("on"));
+$("#profileClose")?.addEventListener("click", () => $("#profileMd")?.classList.remove("on"));
+$("#settingsClose")?.addEventListener("click", () => $("#settingsMd")?.classList.remove("on"));
 
 $("#saveProfileBtn")?.addEventListener("click", () => {
   const user = getCurrentUser();
   if (!user) return;
-  const fullName = $("#profName").value.trim();
-  const email = $("#profEmail").value.trim();
-  const phone = $("#profPhone").value.trim();
+  const fullName = ($("#profName")?.value || "").trim();
+  const email = ($("#profEmail")?.value || "").trim();
+  const phone = ($("#profPhone")?.value || "").trim();
   if (!fullName || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-    $("#profMsg").textContent = t("e3");
+    if ($("#profMsg")) $("#profMsg").textContent = t("e3");
     return;
   }
   const users = getUsers();
@@ -1104,7 +1192,7 @@ $("#saveProfileBtn")?.addEventListener("click", () => {
   if (idx !== -1) {
     users[idx] = { ...users[idx], fullName, email, phone };
     saveUsers(users);
-    $("#profMsg").textContent = "Məlumatlar yadda saxlanıldı.";
+    if ($("#profMsg")) $("#profMsg").textContent = "Məlumatlar yadda saxlanıldı.";
     toast("✓");
   }
 });
@@ -1113,20 +1201,20 @@ $("#setLangSel")?.addEventListener("change", (e) => {
   L = +e.target.value;
   $$("#lg b").forEach((x) => x.classList.toggle("on", +x.dataset.l === L));
   applyLang();
-  $("#setMsg").textContent = "Dil dəyişdirildi.";
+  if ($("#setMsg")) $("#setMsg").textContent = "Dil dəyişdirildi.";
 });
 
 $("#changePassBtn")?.addEventListener("click", () => {
   const user = getCurrentUser();
   if (!user) return;
-  const oldP = $("#setOldPass").value;
-  const newP = $("#setNewPass").value;
+  const oldP = $("#setOldPass")?.value || "";
+  const newP = $("#setNewPass")?.value || "";
   if (oldP !== user.password) {
-    $("#setMsg").textContent = "Köhnə şifrə yanlışdır.";
+    if ($("#setMsg")) $("#setMsg").textContent = "Köhnə şifrə yanlışdır.";
     return;
   }
   if (!newP || newP.length < 4) {
-    $("#setMsg").textContent = "Yeni şifrə ən az 4 simvol olmalıdır.";
+    if ($("#setMsg")) $("#setMsg").textContent = "Yeni şifrə ən az 4 simvol olmalıdır.";
     return;
   }
   const users = getUsers();
@@ -1134,9 +1222,9 @@ $("#changePassBtn")?.addEventListener("click", () => {
   if (idx !== -1) {
     users[idx].password = newP;
     saveUsers(users);
-    $("#setOldPass").value = "";
-    $("#setNewPass").value = "";
-    $("#setMsg").textContent = "Şifrə yeniləndi.";
+    if ($("#setOldPass")) $("#setOldPass").value = "";
+    if ($("#setNewPass")) $("#setNewPass").value = "";
+    if ($("#setMsg")) $("#setMsg").textContent = "Şifrə yeniləndi.";
     toast("✓");
   }
 });
