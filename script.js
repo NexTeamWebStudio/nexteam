@@ -766,13 +766,23 @@ function frame() {
   cap();
 }
 
-addEventListener("scroll", () => {
-  if ($("#bar")) {
-    $("#bar").style.width =
-      (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 100 + "%";
-  }
-  frame();
-});
+let ticking = false;
+addEventListener(
+  "scroll",
+  () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      if ($("#bar")) {
+        $("#bar").style.width =
+          (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * 100 + "%";
+      }
+      frame();
+      ticking = false;
+    });
+  },
+  { passive: true }
+);
 addEventListener("resize", frame);
 
 // ===== Service Detail Page =====

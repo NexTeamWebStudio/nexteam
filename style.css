@@ -1446,6 +1446,22 @@ th {
     display: none;
   }
 
+  nav,
+  .cp {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #120f22e8;
+  }
+
+  .au {
+    display: none;
+  }
+
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
   .nav-right {
     gap: 6px;
   }
