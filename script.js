@@ -89,11 +89,12 @@ const T = {
     "Мы скоро свяжемся с вами.",
   ],
   cl: ["Bağla", "Close", "Закрыть"],
-  ef: [
-    "Göndərmək alınmadı, sonra yenidən yoxlayın.",
-    "Could not send, please try again later.",
-    "Не удалось отправить, попробуйте позже.",
-  ],
+  lg: ["Giriş", "Log in", "Войти"],
+  accTrack: ["Sifarişimi izlə", "Track my order", "Отследить заказ"],
+  accOrders: ["Sifarişlərim", "My orders", "Мои заказы"],
+  accProfile: ["Şəxsi məlumatlarım", "My profile", "Мой профиль"],
+  accSettings: ["Ayarlar", "Settings", "Настройки"],
+  accLogout: ["Çıxış et", "Log out", "Выйти"],
 };
 
 // ===== Services: [icon, name, short text, long text] =====
@@ -395,6 +396,7 @@ function applyLang() {
     .join("");
   watch();
   if (curS >= 0) renderSP(curS);
+  updateAccountNavUI();
 }
 
 let sel = new Set(),
@@ -616,8 +618,25 @@ function getCurrentUser() {
 function updateAccountNavUI() {
   const user = getCurrentUser();
   const lbl = $("#accNavLabel");
-  if (!lbl) return;
-  lbl.textContent = user ? `@${user.username}` : "Giriş";
+  if (lbl) {
+    lbl.textContent = user ? `@${user.username}` : t("lg");
+  }
+
+  const dd = $("#accDropdown");
+  if (dd) {
+    const mapAct = {
+      track: t("accTrack"),
+      orders: t("accOrders"),
+      profile: t("accProfile"),
+      settings: t("accSettings"),
+      logout: t("accLogout"),
+    };
+    dd.querySelectorAll("button[data-acc-act]").forEach((btn) => {
+      const act = btn.dataset.accAct;
+      if (mapAct[act]) btn.textContent = mapAct[act];
+    });
+  }
+
   if (!user) $("#accDropdown")?.classList.remove("open");
 }
 
