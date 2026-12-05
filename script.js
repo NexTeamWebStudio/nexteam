@@ -758,8 +758,8 @@ function frame() {
     if (!item) return;
     const [, x, y] = item;
     const sp = 0.65 + (+c.dataset.i % 3) * 0.2;
-    const m = mob ? 0.48 : 0.95;
-    c.style.transform = `translate(-50%, -50%) translate3d(${x * m}vw, ${y * m + (0.45 - p) * 150 * sp}vh, 0) rotate(${(p - 0.5) * 22 * (+c.dataset.i % 2 ? 1 : -1)}deg) scale(${Math.max(0.4, 1 - z * 0.55)})`;
+    const m = mob ? 0.34 : 0.95;
+    c.style.transform = `translate(-50%, -50%) translate3d(${x * m}vw, ${y * m + (0.45 - p) * 90 * sp}vh, 0) scale(${Math.max(0.45, 1 - z * 0.5)})`;
     c.style.opacity = String((1 - z) * 0.9);
   });
 
