@@ -148,9 +148,24 @@ const T = {
   ],
   sc: ["Aşağı sürüşdür ↓", "Scroll down ↓", "Листайте вниз ↓"],
   st: [
-    ["01 / İDEYA", "Layihə planlaşdırılır", "02 / DİZAYN", "Vizual sistem qurulur", "03 / KOD", "Təmiz və sürətli arxitektura", "04 / YAYIM", "Canlı mühitdə işə düşür"],
-    ["01 / IDEA", "Planning the project", "02 / DESIGN", "Building visual system", "03 / CODE", "Clean and fast architecture", "04 / LAUNCH", "Going live smoothly"],
-    ["01 / ИДЕЯ", "Планируем проект", "02 / ДИЗАЙН", "Создаём визуальный стиль", "03 / КОД", "Чистая и быстрая архитектура", "04 / ЗАПУСК", "Выходим в продакшн"],
+    [
+      ["01 / İDEYA", "Layihə planlaşdırılır"],
+      ["02 / DİZAYN", "Vizual sistem qurulur"],
+      ["03 / KOD", "Təmiz və sürətli arxitektura"],
+      ["04 / YAYIM", "Canlı mühitdə işə düşür"],
+    ],
+    [
+      ["01 / IDEA", "Planning the project"],
+      ["02 / DESIGN", "Building visual system"],
+      ["03 / CODE", "Clean and fast architecture"],
+      ["04 / LAUNCH", "Going live smoothly"],
+    ],
+    [
+      ["01 / ИДЕЯ", "Планируем проект"],
+      ["02 / ДИЗАЙН", "Создаём визуальный стиль"],
+      ["03 / КОД", "Чистая и быстрая архитектура"],
+      ["04 / ЗАПУСК", "Выходим в продакшн"],
+    ],
   ],
   s1: ["Xidmətlər", "Services", "Услуги"],
   s2: ["Haqqımızda", "About us", "О нас"],
@@ -681,13 +696,12 @@ function cap(force) {
   if (!scene || !capEl) return;
   const maxScroll = Math.max(1, scene.offsetHeight - innerHeight);
   const p = clamp(-scene.getBoundingClientRect().top / maxScroll);
-  const st = Math.min(3, Math.floor(p * 4));
-  if (st === lastSt && !force) return;
-  lastSt = st;
-  const [k, v] = T.st[L][st * 2];
-  const [, h] = T.st[L][st * 2 + 1];
-  capEl.innerHTML = `<div class="cp" key="${st}"><small>${k} · ${v}</small><b>${h}</b><div class="dt">${[0, 1, 2, 3]
-    .map((i) => `<i class="${i === st ? "on" : ""}"></i>`)
+  const stepIdx = Math.min(3, Math.floor(p * 4));
+  if (stepIdx === lastSt && !force) return;
+  lastSt = stepIdx;
+  const [k, h] = T.st[L][stepIdx];
+  capEl.innerHTML = `<div class="cp"><small>${esc(k)}</small><b>${esc(h)}</b><div class="dt">${[0, 1, 2, 3]
+    .map((i) => `<i class="${i === stepIdx ? "on" : ""}"></i>`)
     .join("")}</div></div>`;
 }
 
@@ -708,7 +722,7 @@ function frame() {
 
   const lap = $("#lap") || $(".lap");
   if (lap) {
-    lap.style.setProperty("--w", mob ? "88vw" : "min(760px, 56vw)");
+    lap.style.setProperty("--w", mob ? "88vw" : "min(720px, 54vw)");
     const yOff = -45 + (1 - o) * 18 - z * 6;
     const sc = 0.75 + o * 0.25 + z * 1.6;
     lap.style.transform = `translate(-50%, ${yOff}%) scale(${sc})`;
