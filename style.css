@@ -680,11 +680,9 @@ th {
 #stage {
   position: sticky;
   top: 0;
-  height: 100svh;
-  min-height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #1d1245;
-  transform: translateZ(0);
 }
 
 #ttl {
@@ -1381,8 +1379,8 @@ th {
 /* ===== Floating Contact Button ===== */
 .fab-wrap {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 85;
   display: flex;
   flex-direction: column;
@@ -1444,10 +1442,58 @@ th {
 
 /* ===== Mobile Responsive ===== */
 @media (max-width: 720px) {
+  nav .lk {
+    display: none !important;
+  }
+
+  nav {
+    padding: 10px 4vw;
+  }
+
+  nav,
+  .cp {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #120f22e8;
+  }
+
   .cp {
     animation: none;
     padding: 11px 20px;
     border-radius: 18px;
+  }
+
+  .au {
+    display: none;
+  }
+
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
+  #lg b {
+    font-size: 0.72rem;
+    padding: 4px 6px;
+    margin-left: 0;
+  }
+
+  .acc-trigger {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+
+  #ttl {
+    top: 12vh;
+  }
+
+  #ttl h1 {
+    font-size: clamp(1.55rem, 6.8vw, 2.3rem);
   }
 
   .chip {
@@ -1461,6 +1507,17 @@ th {
   }
 
   .lap {
-    top: 57%;
+    top: 58%;
+  }
+
+  .fab-wrap {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .fab-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
   }
 }
