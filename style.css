@@ -470,24 +470,26 @@ h2.rv.in::after {
   pointer-events: none;
 }
 
-.card:hover {
-  transform: perspective(700px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  box-shadow: 0 14px 40px #6d4fd844;
-  border-color: var(--a);
-}
+@media (hover: hover) {
+  .card:hover {
+    transform: perspective(700px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    box-shadow: 0 14px 40px #6d4fd844;
+    border-color: var(--a);
+  }
 
-.card:hover::before {
-  opacity: 1;
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  .card:hover .i {
+    animation: wg 0.6s;
+  }
 }
 
 .card .i {
   font-size: 2rem;
   margin-bottom: 10px;
   display: inline-block;
-}
-
-.card:hover .i {
-  animation: wg 0.6s;
 }
 
 @keyframes wg {
@@ -1442,8 +1444,13 @@ th {
 
 /* ===== Mobile Responsive ===== */
 @media (max-width: 720px) {
-  nav .lk {
+  nav .lk,
+  nav span.lk,
+  .lk {
     display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    overflow: hidden !important;
   }
 
   nav {
